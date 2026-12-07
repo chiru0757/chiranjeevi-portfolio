@@ -241,7 +241,29 @@ export const achievements: Achievement[] = [
 
 export type Certification = { issuer: string; name: string; link: string };
 
-export const certifications: Certification[] = [];
+export const certifications: Certification[] = [
+  {
+    issuer: 'Infosys Springboard',
+    name: 'Introduction to OpenAI GPT Models',
+    link: '/chiranjeevi-portfolio/assets/infosys-openai-gpt.pdf',
+  },
+  {
+    issuer: 'Infosys Springboard',
+    name: 'AI-first Software Engineering',
+    link: '/chiranjeevi-portfolio/assets/infosys-ai-software-engineering.pdf',
+  },
+  {
+    issuer: 'Infosys Springboard',
+    name: 'Prompt Engineering',
+    link: '/chiranjeevi-portfolio/assets/infosys-prompt-engineering.pdf',
+  },
+  {
+    issuer: 'Infosys Springboard',
+    name: 'Generative Models for Developers',
+    link: '/chiranjeevi-portfolio/assets/infosys-generative-models.pdf',
+  },
+];
+
 
 export type Skill = { name: string; mono: string; note?: string };
 export type SkillCategory = { id: string; title: string; subtitle: string; skills: Skill[] };
