@@ -1,5 +1,5 @@
-/**
- * Central portfolio data — generated from Sushmita's resume (Sushmita_dasari.pdf).
+﻿/**
+ * Central portfolio data â€” generated from Sushmita's resume (Sushmita_dasari.pdf).
  * Every fact on the site comes from this file. Update it here and the whole site follows.
  * Nothing here should be added unless it appears on the resume.
  */
@@ -74,7 +74,7 @@ export const experience = [
     company: 'Vistar Finance',
     role: 'IT Intern',
     place: 'Bengaluru, Karnataka',
-    period: 'December 2026 – January 2027',
+    period: 'December 2026 â€“ January 2027',
     points: [
       'Gained practical exposure to IT-related activities and professional workplace practices.',
       'Developed an understanding of IT operations and technical support workflows.',
@@ -84,7 +84,7 @@ export const experience = [
     company: 'Pentagon Space Private Limited',
     role: 'Full-Stack Developer Intern',
     place: 'Bengaluru, Karnataka',
-    period: 'December 2026 – March 2027',
+    period: 'December 2026 â€“ March 2027',
     points: [
       'Undertaking internship training in Full-Stack Development.',
       'Building knowledge of frontend development, backend development and database integration.',
@@ -108,7 +108,7 @@ export type Project = {
   build: string[];
   features: string[];
   metrics: Metric[];
-  /** Omit when the repository isn't public — the GitHub button is hidden instead of linking to a 404. */
+  /** Omit when the repository isn't public â€” the GitHub button is hidden instead of linking to a 404. */
   github?: string;
   palette: Palette;
   motif: 'shield' | 'flow' | 'tenants';
@@ -182,7 +182,7 @@ export const achievements: Achievement[] = [
   {
     id: 'aarohi',
     title: 'College Fest Organizer',
-    org: 'Aarohi – RNS First Grade College',
+    org: 'Aarohi â€“ RNS First Grade College',
     detail:
       'Contributed to organizing and managing the college fest on two occasions.',
     laurel: 'Event Management',
@@ -242,28 +242,19 @@ export const achievements: Achievement[] = [
 export type Certification = { issuer: string; name: string; link: string };
 
 export const certifications: Certification[] = [
-  {
-    issuer: 'Infosys Springboard',
-    name: 'Introduction to OpenAI GPT Models',
-    link: '/chiranjeevi-portfolio/assets/infosys-openai-gpt.pdf',
-  },
-  {
-    issuer: 'Infosys Springboard',
-    name: 'AI-first Software Engineering',
-    link: '/chiranjeevi-portfolio/assets/infosys-ai-software-engineering.pdf',
-  },
-  {
-    issuer: 'Infosys Springboard',
-    name: 'Prompt Engineering',
-    link: '/chiranjeevi-portfolio/assets/infosys-prompt-engineering.pdf',
-  },
-  {
-    issuer: 'Infosys Springboard',
-    name: 'Generative Models for Developers',
-    link: '/chiranjeevi-portfolio/assets/infosys-generative-models.pdf',
-  },
+  { issuer: 'Infosys Springboard', name: 'Introduction to OpenAI GPT Models', link: '/chiranjeevi-portfolio/assets/infosys-openai-gpt.pdf' },
+  { issuer: 'Infosys Springboard', name: 'AI-first Software Engineering', link: '/chiranjeevi-portfolio/assets/infosys-ai-software-engineering.pdf' },
+  { issuer: 'Infosys Springboard', name: 'Prompt Engineering', link: '/chiranjeevi-portfolio/assets/infosys-prompt-engineering.pdf' },
+  { issuer: 'Infosys Springboard', name: 'Generative Models for Developers', link: '/chiranjeevi-portfolio/assets/infosys-generative-models.pdf' },
+  { issuer: 'Narayana Group of Schools', name: 'Certificate of Excellence in Academics', link: '/chiranjeevi-portfolio/assets/narayana-academic-excellence-2020.pdf' },
+  { issuer: 'Narayana Group of Schools', name: '100% Attendance Certificate', link: '/chiranjeevi-portfolio/assets/narayana-perfect-attendance-2020.pdf' },
+  { issuer: 'Zerodha Varsity', name: 'Varsity Quiz Bangalore Edition 2026 – Regional Round Participation', link: '/chiranjeevi-portfolio/assets/zerodha-varsity-quiz-participation-2026.pdf' },
+  { issuer: 'ATOM', name: 'Cloud Computing – 30 Hour Certificate Course', link: '/chiranjeevi-portfolio/assets/atom-cloud-computing-completion-2026.pdf' },
+  { issuer: 'T. John College', name: 'Fusion 2K24 – Treasure Hunt First Position', link: '/chiranjeevi-portfolio/assets/fusion-2k24-treasure-hunt-first-place.pdf' },
+  { issuer: 'RNS First Grade College', name: 'Aarohi 2K26 – Certificate of Appreciation', link: '/chiranjeevi-portfolio/assets/aarohi-2k26-certificate-of-appreciation.pdf' },
+  { issuer: 'BGS B-School', name: 'AURA 2K26 – Treasure Hunt Second Position', link: '/chiranjeevi-portfolio/assets/aura-2k26-treasure-hunt-second-place.pdf' },
+  { issuer: 'Lions Blood Centre', name: 'Voluntary Blood Donation Certificate', link: '/chiranjeevi-portfolio/assets/lions-blood-centre-voluntary-donation-redacted.pdf' },
 ];
-
 
 export type Skill = { name: string; mono: string; note?: string };
 export type SkillCategory = { id: string; title: string; subtitle: string; skills: Skill[] };
@@ -340,7 +331,7 @@ export const seasons: Season[] = [
   {
     number: 1,
     title: 'The Foundation',
-    period: 'BCA • Pursuing',
+    period: 'BCA â€¢ Pursuing',
     synopsis: 'Building a strong foundation in computer applications, programming and computer science at RNS First Grade College.',
     episodes: [
       {
@@ -448,7 +439,7 @@ export type TopPick = { label: string; title: string; detail: string; palette: P
 export const topPicks: TopPick[] = [
   {
     label: 'Academic achievement',
-    title: 'BCA • 7.92 CGPA',
+    title: 'BCA â€¢ 7.92 CGPA',
     detail: 'Pursuing at RNS First Grade College',
     palette: amber,
   },
@@ -508,7 +499,7 @@ export const topPicks: TopPick[] = [
   },
 ];
 
-/** Slides for the "▶ Play Intro" cinematic sequence. */
+/** Slides for the "â–¶ Play Intro" cinematic sequence. */
 export type IntroSlide = { kicker: string; title: string; lines: string[]; chips?: string[] };
 
 export const introSlides: IntroSlide[] = [
@@ -536,9 +527,9 @@ export const introSlides: IntroSlide[] = [
     kicker: 'Technical Skills',
     title: 'Building My Skills',
     lines: [
-      'Python — Intermediate',
-      'SQL — Basic',
-      'AWS — Currently Learning',
+      'Python â€” Intermediate',
+      'SQL â€” Basic',
+      'AWS â€” Currently Learning',
       'Exploring Full-Stack Development',
     ],
     chips: ['Python', 'SQL', 'AWS'],
@@ -617,11 +608,12 @@ export const viewerProfiles: {
 ];
 
 export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: string; palette: Palette }> = {
-  about: { nav: 'About', card: 'About Me', meta: 'Introduction • Education', palette: violet },
-  journey: { nav: 'Journey', card: 'My Journey', meta: `${seasons.length} Seasons • ${seasons.reduce((n, s) => n + s.episodes.length, 0)} Episodes`, palette: amber },
-  originals: { nav: 'Projects', card: 'My Projects', meta: `${projects.length} Projects • 2026`, palette: crimson },
+  about: { nav: 'About', card: 'About Me', meta: 'Introduction â€¢ Education', palette: violet },
+  journey: { nav: 'Journey', card: 'My Journey', meta: `${seasons.length} Seasons â€¢ ${seasons.reduce((n, s) => n + s.episodes.length, 0)} Episodes`, palette: amber },
+  originals: { nav: 'Projects', card: 'My Projects', meta: `${projects.length} Projects â€¢ 2026`, palette: crimson },
   picks: { nav: 'Highlights', card: 'My Highlights', meta: 'Selected achievements and skills', palette: jade },
   skills: { nav: 'Skills', card: 'My Skills', meta: `${skillCategories.length} Categories`, palette: ocean },
   moments: { nav: 'Achievements', card: 'My Achievements', meta: `${achievements.length} Achievements`, palette: crimson },
-  story: { nav: 'Resume', card: 'My Resume', meta: 'Education • Skills • Projects', palette: violet },
+  story: { nav: 'Resume', card: 'My Resume', meta: 'Education â€¢ Skills â€¢ Projects', palette: violet },
 };
+
