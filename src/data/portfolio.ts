@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Central portfolio data for K. Chiranjeevi.
  * Every fact on the site comes from this file. Update it here and the whole site follows.
  * Nothing here should be added unless it appears on the resume.
@@ -28,7 +28,7 @@ export const profile = {
 
   location: 'Bengaluru, Karnataka',
 
-  email: 'YOUR_EMAIL',
+  email: 'kchiru0757@gmail.com',
 
   links: {
     linkedin: 'https://www.linkedin.com/in/kchiranjeevi1505/',
@@ -74,7 +74,7 @@ export const experience = [
     company: 'Vistar Finance',
     role: 'IT Intern',
     place: 'Bengaluru, Karnataka',
-    period: 'December 2026 â€“ January 2027',
+    period: 'December 2026 – January 2027',
     points: [
       'Gained practical exposure to IT-related activities and professional workplace practices.',
       'Developed an understanding of IT operations and technical support workflows.',
@@ -84,7 +84,7 @@ export const experience = [
     company: 'Pentagon Space Private Limited',
     role: 'Full-Stack Developer Intern',
     place: 'Bengaluru, Karnataka',
-    period: 'December 2026 â€“ March 2027',
+    period: 'December 2026 – March 2027',
     points: [
       'Undertaking internship training in Full-Stack Development.',
       'Building knowledge of frontend development, backend development and database integration.',
@@ -108,7 +108,7 @@ export type Project = {
   build: string[];
   features: string[];
   metrics: Metric[];
-  /** Omit when the repository isn't public â€” the GitHub button is hidden instead of linking to a 404. */
+  /** Omit when the repository isn't public — the GitHub button is hidden instead of linking to a 404. */
   github?: string;
   palette: Palette;
   motif: 'shield' | 'flow' | 'tenants';
@@ -182,7 +182,7 @@ export const achievements: Achievement[] = [
   {
     id: 'aarohi',
     title: 'College Fest Organizer',
-    org: 'Aarohi â€“ RNS First Grade College',
+    org: 'Aarohi – RNS First Grade College',
     detail:
       'Contributed to organizing and managing the college fest on two occasions.',
     laurel: 'Event Management',
@@ -331,7 +331,7 @@ export const seasons: Season[] = [
   {
     number: 1,
     title: 'The Foundation',
-    period: 'BCA â€¢ Pursuing',
+    period: 'BCA • Pursuing',
     synopsis: 'Building a strong foundation in computer applications, programming and computer science at RNS First Grade College.',
     episodes: [
       {
@@ -439,7 +439,7 @@ export type TopPick = { label: string; title: string; detail: string; palette: P
 export const topPicks: TopPick[] = [
   {
     label: 'Academic achievement',
-    title: 'BCA â€¢ 7.92 CGPA',
+    title: 'BCA • 7.92 CGPA',
     detail: 'Pursuing at RNS First Grade College',
     palette: amber,
   },
@@ -499,7 +499,7 @@ export const topPicks: TopPick[] = [
   },
 ];
 
-/** Slides for the "â–¶ Play Intro" cinematic sequence. */
+/** Slides for the "▶ Play Intro" cinematic sequence. */
 export type IntroSlide = { kicker: string; title: string; lines: string[]; chips?: string[] };
 
 export const introSlides: IntroSlide[] = [
@@ -527,9 +527,9 @@ export const introSlides: IntroSlide[] = [
     kicker: 'Technical Skills',
     title: 'Building My Skills',
     lines: [
-      'Python â€” Intermediate',
-      'SQL â€” Basic',
-      'AWS â€” Currently Learning',
+      'Python — Intermediate',
+      'SQL — Basic',
+      'AWS — Currently Learning',
       'Exploring Full-Stack Development',
     ],
     chips: ['Python', 'SQL', 'AWS'],
@@ -608,15 +608,11 @@ export const viewerProfiles: {
 ];
 
 export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: string; palette: Palette }> = {
-  about: { nav: 'About', card: 'About Me', meta: 'Introduction â€¢ Education', palette: violet },
-  journey: { nav: 'Journey', card: 'My Journey', meta: `${seasons.length} Seasons â€¢ ${seasons.reduce((n, s) => n + s.episodes.length, 0)} Episodes`, palette: amber },
-  originals: { nav: 'Projects', card: 'My Projects', meta: `${projects.length} Projects â€¢ 2026`, palette: crimson },
+  about: { nav: 'About', card: 'About Me', meta: 'Introduction • Education', palette: violet },
+  journey: { nav: 'Journey', card: 'My Journey', meta: `${seasons.length} Seasons • ${seasons.reduce((n, s) => n + s.episodes.length, 0)} Episodes`, palette: amber },
+  originals: { nav: 'Projects', card: 'My Projects', meta: `${projects.length} Projects • 2026`, palette: crimson },
   picks: { nav: 'Highlights', card: 'My Highlights', meta: 'Selected achievements and skills', palette: jade },
   skills: { nav: 'Skills', card: 'My Skills', meta: `${skillCategories.length} Categories`, palette: ocean },
   moments: { nav: 'Achievements', card: 'My Achievements', meta: `${achievements.length} Achievements`, palette: crimson },
-  story: { nav: 'Resume', card: 'My Resume', meta: 'Education â€¢ Skills â€¢ Projects', palette: violet },
+  story: { nav: 'Resume', card: 'My Resume', meta: 'Education • Skills • Projects', palette: violet },
 };
-
-
-
-

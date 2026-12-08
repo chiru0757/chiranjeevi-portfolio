@@ -96,7 +96,7 @@ export function RevealText({ text, className = '', delay = 0, as = 'span' }: { t
             }}
           >
             {w}
-            {i < words.length - 1 ? ' ' : ''}
+            {i < words.length - 1 ? ' ' : ''}
           </motion.span>
         </span>
       ))}

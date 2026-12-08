@@ -1,8 +1,8 @@
-﻿import type { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import type { Palette, Project } from '../data/portfolio';
 
 /**
- * Generated "key art" for thumbnails â€” layered gradients, light falloff and a motif.
+ * Generated "key art" for thumbnails — layered gradients, light falloff and a motif.
  * No stock imagery: every card is art-directed from its palette.
  */
 export function PosterBackdrop({ palette, children, className = '' }: { palette: Palette; children?: ReactNode; className?: string }) {
@@ -112,4 +112,3 @@ export function SeriesMark({ className = '' }: { className?: string }) {
     </span>
   );
 }
-

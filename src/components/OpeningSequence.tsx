@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { profile } from '../data/portfolio';
 import { useReducedMotionPref } from '../hooks/useMedia';
@@ -6,7 +6,7 @@ import { EASE, Magnetic } from './fx';
 
 /**
  * The signature moment:
- * black â†’ studio card â†’ CHIRANJEEVI â†’ C PORTFOLIO â†’ portrait reveal â†’ role â†’ â–¶ PLAY
+ * black → studio card → CHIRANJEEVI → C PORTFOLIO → portrait reveal → role → ▶ PLAY
  */
 const TIMELINE = [
   { at: 300, beat: 1 }, // studio card
@@ -127,7 +127,7 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
           animate={beat >= 5 ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, ease: EASE }}
         >
-          {profile.tagline.join('  â€¢  ')}
+          {profile.tagline.join('  •  ')}
         </motion.p>
         <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={beat >= 6 ? { opacity: 1, scale: 1 } : {}} transition={{ duration: 0.7, ease: EASE }}>
           <Magnetic>
@@ -138,7 +138,7 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
               tabIndex={beat >= 6 ? 0 : -1}
               className="group flex items-center gap-3 rounded-full bg-bone px-9 py-4 font-sans text-base font-bold tracking-wide text-ink shadow-[0_0_60px_rgba(229,19,43,0.45)] transition hover:bg-white"
             >
-              <span className="text-lg transition-transform group-hover:scale-125">â–¶</span> PLAY
+              <span className="text-lg transition-transform group-hover:scale-125">▶</span> PLAY
             </button>
           </Magnetic>
         </motion.div>
@@ -154,4 +154,3 @@ export default function OpeningSequence({ onDone }: { onDone: () => void }) {
     </motion.div>
   );
 }
-

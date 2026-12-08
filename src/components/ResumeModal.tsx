@@ -1,4 +1,4 @@
-﻿import { useEffect } from 'react';
+import { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { profile } from '../data/portfolio';
 import { useScrollLock } from '../hooks/smoothScroll';
@@ -31,10 +31,10 @@ export default function ResumeModal({ onClose }: { onClose: () => void }) {
         <p className="truncate font-display text-2xl tracking-wide text-bone">The Full Story</p>
         <div className="flex items-center gap-2">
           <a href={profile.resumePdf} download="Chiranjeevi_Resume.pdf" className="rounded-md bg-bone px-4 py-2 text-xs font-bold text-ink">
-            â¤“ Download
+            ⤓ Download
           </a>
           <button type="button" onClick={onClose} aria-label="Close resume" data-cursor="close" className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-bone hover:bg-white/20">
-            âœ•
+            •
           </button>
         </div>
       </div>
@@ -48,7 +48,7 @@ export default function ResumeModal({ onClose }: { onClose: () => void }) {
           <div data-lenis-prevent className="h-full overflow-y-auto">
             <ResumeSheet />
             <a href={profile.resumePdf} target="_blank" rel="noreferrer" className="glass mt-4 flex min-h-12 items-center justify-center rounded-md text-sm font-semibold text-bone">
-              Open original PDF â†—
+              Open original PDF ↗
             </a>
           </div>
         ) : (
@@ -58,4 +58,3 @@ export default function ResumeModal({ onClose }: { onClose: () => void }) {
     </motion.div>
   );
 }
-

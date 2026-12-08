@@ -199,10 +199,10 @@ export default function PlayIntro({ onClose }: { onClose: () => void }) {
               aria-label={paused ? 'Resume' : 'Pause'}
               className="flex h-11 w-11 items-center justify-center rounded-full border border-white/25 text-bone transition hover:bg-white/10"
             >
-              {paused ? '▶' : '❚❚'}
+              {paused ? 'PLAY' : 'PAUSE'}
             </button>
           )}
-          <span className="hidden text-[11px] tracking-[0.2em] text-smoke sm:block">SPACE · ← → · ESC</span>
+          <span className="hidden text-[11px] tracking-[0.2em] text-smoke sm:block">SPACE · ARROW KEYS · ESC</span>
         </div>
         <button
           type="button"
