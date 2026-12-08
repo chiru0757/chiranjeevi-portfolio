@@ -1,5 +1,5 @@
 ﻿/**
- * Central portfolio data â€” generated from Sushmita's resume (Sushmita_dasari.pdf).
+ * Central portfolio data for K. Chiranjeevi.
  * Every fact on the site comes from this file. Update it here and the whole site follows.
  * Nothing here should be added unless it appears on the resume.
  */
@@ -31,11 +31,11 @@ export const profile = {
   email: 'YOUR_EMAIL',
 
   links: {
-    linkedin: 'www.linkedin.com/in/kchiranjeevi1505',
-    github: 'YOUR_GITHUB_URL',
+    linkedin: 'https://www.linkedin.com/in/kchiranjeevi1505/',
+    github: 'https://github.com/chiru0757',
   },
 
-  resumePdf: '/assets/Chiranjeevi_Resume.pdf',
+  resumePdf: '/chiranjeevi-portfolio/assets/Chiranjeevi_Resume.pdf',
 
   portrait: {
   src: '/chiranjeevi-portfolio/assets/portrait-720.webp',
@@ -567,7 +567,7 @@ export const introSlides: IntroSlide[] = [
   },
 ];
 
-export type ProfileId = 'sushmita' | 'recruiter' | 'developer' | 'creative';
+export type ProfileId = 'chiranjeevi' | 'recruiter' | 'developer' | 'creative';
 export type SectionId = 'about' | 'journey' | 'originals' | 'picks' | 'skills' | 'moments' | 'story';
 
 export const viewerProfiles: {
@@ -578,7 +578,7 @@ export const viewerProfiles: {
   order: SectionId[];
 }[] = [
   {
-    id: 'sushmita',
+    id: 'chiranjeevi',
     name: 'Explore All',
     blurb: 'Explore my complete portfolio',
     color: '#e5132b',
@@ -616,4 +616,7 @@ export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: s
   moments: { nav: 'Achievements', card: 'My Achievements', meta: `${achievements.length} Achievements`, palette: crimson },
   story: { nav: 'Resume', card: 'My Resume', meta: 'Education â€¢ Skills â€¢ Projects', palette: violet },
 };
+
+
+
 
