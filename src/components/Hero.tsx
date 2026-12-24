@@ -117,7 +117,7 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
 
         <motion.div variants={item} className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-medium text-mist">
           <span className="rounded border border-white/25 px-1.5 py-px text-[10px] font-bold tracking-wider text-bone">{degreeShort}</span>
-          {meta.map((m, i) => (
+          {meta.map((m) => (
             <span key={m} className="flex items-center gap-3">
               <span className="h-1 w-1 rounded-full bg-smoke" />
               {m}
