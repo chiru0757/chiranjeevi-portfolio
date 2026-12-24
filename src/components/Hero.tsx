@@ -36,7 +36,7 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
 
   const degreeShort = education[0].degree.split('(')[1]?.replace(')', '') ?? education[0].degree;
   const meta = [
-    `${degreeShort} • ${education[0].period}`,
+    education[0].period,
     `${projects.length} Projects`,
     `${certifications.length} Certifications`,
   ];
@@ -119,7 +119,7 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
           <span className="rounded border border-white/25 px-1.5 py-px text-[10px] font-bold tracking-wider text-bone">{degreeShort}</span>
           {meta.map((m, i) => (
             <span key={m} className="flex items-center gap-3">
-              {i > 0 && <span className="h-1 w-1 rounded-full bg-smoke" />}
+              <span className="h-1 w-1 rounded-full bg-smoke" />
               {m}
             </span>
           ))}
