@@ -34,7 +34,7 @@ export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => vo
   const imgShiftX = useTransform(px, [-1, 1], [-10, 10]);
   const glowX = useTransform(px, [-1, 1], ['-6%', '6%']);
 
-  const degreeShort = education[0].degree.match(/\\(([^)]+)\\)/)?.[1] ?? education[0].degree;
+  const degreeShort = education[0].degree.split('(')[1]?.replace(')', '') ?? education[0].degree;
   const meta = [
     `${degreeShort} • ${education[0].period}`,
     `${projects.length} Projects`,
