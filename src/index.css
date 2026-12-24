@@ -353,3 +353,49 @@ a:focus-visible {
     transition: none !important;
   }
 }
+
+
+/* Component-specific glass surfaces discovered in the existing markup. */
+main article > div[class*="bg-ink-2"][class*="ring-1"] {
+  background: linear-gradient(145deg, rgba(255,255,255,0.085), rgba(255,255,255,0.025) 58%, rgba(229,19,43,0.035)) !important;
+  border: 1px solid rgba(255,255,255,0.11);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.075), 0 18px 48px rgba(0,0,0,0.28);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+}
+
+main article [role="button"][class*="rounded-2xl"][class*="ring-1"] {
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -70px 100px rgba(0,0,0,0.22);
+}
+
+main article[class*="min-h-[340px]"] {
+  background: linear-gradient(150deg, rgba(255,255,255,0.09), rgba(255,255,255,0.025) 50%, rgba(217,180,106,0.045)),
+              rgba(14,13,15,0.68) !important;
+  border: 1px solid rgba(217,180,106,0.24);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 20px 50px rgba(0,0,0,0.28);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+
+main button[class*="min-h-[148px]"][class*="bg-ink-2"] {
+  background: linear-gradient(145deg, rgba(255,255,255,0.095), rgba(255,255,255,0.025) 58%, rgba(229,19,43,0.035)),
+              rgba(13,13,19,0.58) !important;
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 14px 36px rgba(0,0,0,0.24);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+main button[class*="min-h-[148px]"][class*="bg-ink-2"]:hover {
+  border-color: rgba(255,255,255,0.24);
+}
+
+@media (max-width: 767px) {
+  main article > div[class*="bg-ink-2"][class*="ring-1"],
+  main article[class*="min-h-[340px]"],
+  main button[class*="min-h-[148px]"][class*="bg-ink-2"] {
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+  }
+}
