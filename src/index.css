@@ -152,3 +152,250 @@ a:focus-visible {
     display: none;
   }
 }
+
+
+/* ─────────────────────────────────────────────────────────────
+   PREMIUM GLASS SYSTEM
+   A styling-only layer: preserves the existing React structure,
+   motion, navigation, certificate viewer and modal interactions.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  --glass-bg: rgba(18, 18, 25, 0.58);
+  --glass-bg-strong: rgba(13, 13, 19, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-border-highlight: rgba(255, 255, 255, 0.2);
+  --glass-shadow: 0 22px 70px rgba(0, 0, 0, 0.42);
+  --glass-blur: 22px;
+}
+
+html {
+  scroll-padding-top: 5rem;
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(116, 21, 43, 0.2), transparent 38rem),
+    radial-gradient(ellipse at 88% 46%, rgba(54, 33, 76, 0.12), transparent 42rem),
+    #07070a;
+}
+
+body {
+  background:
+    radial-gradient(ellipse at 80% 4%, rgba(229, 19, 43, 0.075), transparent 34rem),
+    radial-gradient(ellipse at 10% 58%, rgba(90, 55, 100, 0.07), transparent 38rem),
+    linear-gradient(180deg, #09090e 0%, #07070a 45%, #09080d 100%);
+  background-attachment: fixed;
+}
+
+.glass {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(145deg, rgba(255,255,255,0.105), rgba(255,255,255,0.035) 48%, rgba(229,19,43,0.035)),
+              var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 14px 44px rgba(0,0,0,0.22);
+  backdrop-filter: blur(var(--glass-blur)) saturate(155%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(155%);
+}
+
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(125deg, rgba(255,255,255,0.11), transparent 28%, transparent 72%, rgba(229,19,43,0.055));
+  opacity: 0.72;
+}
+
+.gutter {
+  position: relative;
+}
+
+main > section[id] {
+  isolation: isolate;
+}
+
+main > section[id]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 8%;
+  left: 5%;
+  width: min(34rem, 62vw);
+  height: min(26rem, 55vw);
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(229,19,43,0.055), transparent 68%);
+  filter: blur(20px);
+}
+
+main > section[id]:nth-of-type(even)::before {
+  left: auto;
+  right: 4%;
+  background: radial-gradient(circle, rgba(112,82,151,0.06), transparent 68%);
+}
+
+/* Sticky navigation: a refined frosted surface once the page moves. */
+header[class*="fixed"] > div:first-child {
+  border-bottom: 1px solid rgba(255,255,255,0.055);
+}
+
+header[class*="fixed"] > div:first-child[class*="backdrop-blur"] {
+  background: rgba(9, 9, 14, 0.76);
+  backdrop-filter: blur(26px) saturate(165%);
+  -webkit-backdrop-filter: blur(26px) saturate(165%);
+  box-shadow: 0 12px 42px rgba(0,0,0,0.18);
+}
+
+/* Portfolio panels and content cards. */
+main dl > div,
+main article,
+main [class*="rounded-xl"][class*="border"],
+main [class*="rounded-2xl"][class*="border"] {
+  border-color: rgba(255,255,255,0.115);
+}
+
+main dl > div {
+  background: linear-gradient(145deg, rgba(255,255,255,0.075), rgba(255,255,255,0.025)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.055);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+main [class*="group/rail"] article,
+main [class*="group/rail"] [class*="ring-1"] {
+  transition: border-color 260ms ease, box-shadow 260ms ease, background-color 260ms ease;
+}
+
+main [class*="group/rail"] [class*="ring-1"]:hover {
+  box-shadow: 0 18px 55px rgba(0,0,0,0.42), 0 0 0 1px rgba(255,61,90,0.22);
+}
+
+/* Buttons and pills keep their original colors and behavior. */
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button[class*="rounded-full"][class*="border"],
+a[class*="rounded-full"][class*="border"] {
+  transition: border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+button[class*="rounded-full"][class*="border"]:hover,
+a[class*="rounded-full"][class*="border"]:hover {
+  border-color: rgba(255, 96, 119, 0.55);
+  box-shadow: 0 0 24px rgba(229,19,43,0.12);
+}
+
+/* Dialog surfaces remain opaque enough for legible PDF/project content. */
+[role="dialog"] > [class*="absolute"][class*="overflow-y-auto"] > div,
+[role="dialog"] [class*="bg-ink-2"] {
+  border-color: rgba(255,255,255,0.12);
+}
+
+[role="menu"] {
+  background: rgba(14,14,21,0.94) !important;
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: 0 24px 70px rgba(0,0,0,0.55);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+}
+
+/* Scroll rails retain native touch behavior; scrollbar remains hidden. */
+.rail {
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+/* Make the hero and opening experience feel layered without changing assets. */
+.text-outline {
+  -webkit-text-stroke-color: rgba(244,241,236,0.34);
+  text-shadow: 0 0 28px rgba(229,19,43,0.08);
+}
+
+.focus-ring:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline-color: #ff6278;
+  outline-offset: 4px;
+}
+
+::selection {
+  background: rgba(229,19,43,0.88);
+  color: #fff;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --glass-blur: 16px;
+  }
+
+  body {
+    background-attachment: scroll;
+  }
+
+  main dl > div {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  main > section[id]::before {
+    opacity: 0.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass,
+  button[class*="rounded-full"][class*="border"],
+  a[class*="rounded-full"][class*="border"] {
+    transition: none !important;
+  }
+}
+
+
+/* Component-specific glass surfaces discovered in the existing markup. */
+main article > div[class*="bg-ink-2"][class*="ring-1"] {
+  background: linear-gradient(145deg, rgba(255,255,255,0.085), rgba(255,255,255,0.025) 58%, rgba(229,19,43,0.035)) !important;
+  border: 1px solid rgba(255,255,255,0.11);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.075), 0 18px 48px rgba(0,0,0,0.28);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+}
+
+main article [role="button"][class*="rounded-2xl"][class*="ring-1"] {
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -70px 100px rgba(0,0,0,0.22);
+}
+
+main article[class*="min-h-[340px]"] {
+  background: linear-gradient(150deg, rgba(255,255,255,0.09), rgba(255,255,255,0.025) 50%, rgba(217,180,106,0.045)),
+              rgba(14,13,15,0.68) !important;
+  border: 1px solid rgba(217,180,106,0.24);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 20px 50px rgba(0,0,0,0.28);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+
+main button[class*="min-h-[148px]"][class*="bg-ink-2"] {
+  background: linear-gradient(145deg, rgba(255,255,255,0.095), rgba(255,255,255,0.025) 58%, rgba(229,19,43,0.035)),
+              rgba(13,13,19,0.58) !important;
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 14px 36px rgba(0,0,0,0.24);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+main button[class*="min-h-[148px]"][class*="bg-ink-2"]:hover {
+  border-color: rgba(255,255,255,0.24);
+}
+
+@media (max-width: 767px) {
+  main article > div[class*="bg-ink-2"][class*="ring-1"],
+  main article[class*="min-h-[340px]"],
+  main button[class*="min-h-[148px]"][class*="bg-ink-2"] {
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+  }
+}
