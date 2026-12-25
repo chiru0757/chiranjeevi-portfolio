@@ -12,7 +12,7 @@ export const profile = {
   displayName: 'Chiranjeevi',
   firstName: 'CHIRANJEEVI',
 
-  seriesTag: 'THE SERIES',
+  seriesTag: 'PORTFOLIO',
   originalLabel: 'A CHIRANJEEVI ORIGINAL',
 
   role: 'BCA Student | Aspiring Full-Stack Developer',
@@ -38,6 +38,7 @@ export const profile = {
   resumePdf: '/chiranjeevi-portfolio/assets/Chiranjeevi_Resume.pdf',
 
   portrait: {
+  large: '/chiranjeevi-portfolio/assets/portrait-1100.webp',
   src: '/chiranjeevi-portfolio/assets/portrait-720.webp',
   srcSet: '/chiranjeevi-portfolio/assets/portrait-420.webp 420w, /chiranjeevi-portfolio/assets/portrait-720.webp 720w, /chiranjeevi-portfolio/assets/portrait-1100.webp 1100w',
   alt: 'Portrait of Chiranjeevi',
@@ -58,7 +59,7 @@ export const education = [
     place: 'Bengaluru, Karnataka',
     degree: 'Bachelor of Computer Applications (BCA)',
     period: 'Pursuing',
-    score: 'CGPA 8.00',
+    score: 'CGPA 7.92',
   },
   {
     school: 'RNS Pre-University College',
@@ -122,10 +123,10 @@ export const projects: Project[] = [
     year: '2026',
     genre: 'Software Development',
     logline:
-      'A student-focused project developed around attendance management.',
+      'A tool for keeping student records and tracking class attendance.',
     stack: [],
     build: [
-      'Developed an attendance management project as part of practical software development work.',
+      'I built the attendance system around two tasks, keeping student records and tracking attendance for each student.',
     ],
     features: [
       'Attendance management',
@@ -146,10 +147,10 @@ export const projects: Project[] = [
     year: '2026',
     genre: 'Web Development',
     logline:
-      'A website project focused on blood donation and donor connectivity.',
+      'A website that brings blood donation information and donor contacts together.',
     stack: [],
     build: [
-      'Developed a website project related to blood donation and connecting people with donor information.',
+      'I built the website to help visitors learn about donation and find donor information in one place.',
     ],
     features: [
       'Blood donation information',
@@ -267,6 +268,8 @@ export const skillCategories: SkillCategory[] = [
     subtitle: 'Programming fundamentals',
     skills: [
       { name: 'Python', mono: 'Py', note: 'Intermediate' },
+      { name: 'C++', mono: 'C++' },
+      { name: 'HTML', mono: '</>' },
       { name: 'SQL', mono: 'SQL', note: 'Basic' },
     ],
   },
@@ -298,7 +301,12 @@ export const skillCategories: SkillCategory[] = [
  */
 
 export const skillEvidence: Record<string, string[]> = {
-  Python: ['Academic and programming practice'],
+  'C++': ['Programming practice'],
+  HTML: ['Web development'],
+  'Full-Stack Development': ['Pentagon Space internship'],
+  'Web Development': ['Blood Donor Website'],
+  'Artificial Intelligence': ['Infosys Springboard courses'],
+  Python: ['Attendance Management System'],
   SQL: ['Database coursework and practice'],
   AWS: ['Currently learning'],
 };
@@ -582,7 +590,7 @@ export const viewerProfiles: {
     name: 'Explore All',
     blurb: 'Explore my complete portfolio',
     color: '#e5132b',
-    order: ['about', 'journey', 'originals', 'picks', 'skills', 'moments', 'story'],
+    order: ['about', 'originals', 'skills', 'moments', 'journey', 'picks', 'story'],
   },
   {
     id: 'recruiter',
@@ -613,6 +621,6 @@ export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: s
   originals: { nav: 'Projects', card: 'My Projects', meta: `${projects.length} Projects • 2026`, palette: crimson },
   picks: { nav: 'Highlights', card: 'My Highlights', meta: 'Selected achievements and skills', palette: jade },
   skills: { nav: 'Skills', card: 'My Skills', meta: `${skillCategories.length} Categories`, palette: ocean },
-  moments: { nav: 'Achievements', card: 'My Achievements', meta: `${achievements.length} Achievements`, palette: crimson },
+  moments: { nav: 'Certificates', card: 'My Achievements', meta: `${achievements.length} Achievements`, palette: crimson },
   story: { nav: 'Resume', card: 'My Resume', meta: 'Education • Skills • Projects', palette: violet },
 };

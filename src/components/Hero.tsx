@@ -1,177 +1,175 @@
-import { useRef } from 'react';
-import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion';
-import { certifications, education, profile, projects, type ProfileId } from '../data/portfolio';
-import { useFinePointer } from '../hooks/useMedia';
+import { useEffect, useRef } from 'react';
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Award,
+  BriefcaseBusiness,
+  FileText,
+  FolderCode,
+  Github,
+  GraduationCap,
+  Linkedin,
+  Mail,
+  Play,
+} from 'lucide-react';
+import { certifications, education, experience, profile, projects } from '../data/portfolio';
+import { Particles } from './fx';
 import { useSmoothScroll } from '../hooks/smoothScroll';
-import { EASE, Magnetic, Particles } from './fx';
-import { SeriesMark } from './Poster';
 
-const container = { hidden: {}, show: { transition: { staggerChildren: 0.09, delayChildren: 0.25 } } };
-const item = {
-  hidden: { opacity: 0, y: 28, filter: 'blur(10px)' },
-  show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.9, ease: EASE } },
-};
+const stats = [
+  { Icon: GraduationCap, value: education[0].score.replace('CGPA ', ''), label: 'BCA CGPA', id: 'about' },
+  { Icon: FolderCode, value: projects.length, label: 'Projects', id: 'originals' },
+  { Icon: Award, value: certifications.length, label: 'Certificates', id: 'moments' },
+  { Icon: BriefcaseBusiness, value: experience.length, label: 'Internships', id: 'experience' },
+];
 
-export default function Hero({ onPlay, onResume, profileId }: { onPlay: () => void; onResume: () => void; profileId: ProfileId }) {
-  const ref = useRef<HTMLElement>(null);
-  const fine = useFinePointer();
-  const { scrollTo } = useSmoothScroll();
-
-  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
-  const imgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
-  const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.12]);
-  const textY = useTransform(scrollYProgress, [0, 1], ['0%', '-30%']);
-  const fade = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
-  const blackout = useTransform(scrollYProgress, [0.35, 1], [0, 1]);
-
-  // pointer parallax (desktop)
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const px = useSpring(mx, { stiffness: 60, damping: 18 });
-  const py = useSpring(my, { stiffness: 60, damping: 18 });
-  const imgRotY = useTransform(px, [-1, 1], [-4, 4]);
-  const imgRotX = useTransform(py, [-1, 1], [3, -3]);
-  const imgShiftX = useTransform(px, [-1, 1], [-10, 10]);
-  const glowX = useTransform(px, [-1, 1], ['-6%', '6%']);
-
-  const degreeShort = education[0].degree.split('(')[1]?.replace(')', '') ?? education[0].degree;
-  const meta = [
-    education[0].period,
-    `${projects.length} Projects`,
-    `${certifications.length} Certifications`,
-  ];
-
+export function SocialLinks() {
   return (
-    <section
-      id="top"
-      ref={ref}
-      className="relative min-h-[100svh] overflow-hidden"
-      onPointerMove={(e) => {
-        if (!fine) return;
-        mx.set((e.clientX / window.innerWidth) * 2 - 1);
-        my.set((e.clientY / window.innerHeight) * 2 - 1);
-      }}
-    >
-      {/* atmosphere */}
-      <motion.div aria-hidden className="absolute inset-0" style={{ x: glowX }}>
-        <div className="absolute right-[-10%] top-[-10%] h-[90vh] w-[80vw] rounded-full bg-[radial-gradient(closest-side,rgba(229,19,43,0.38),rgba(229,19,43,0.08)_55%,transparent)] blur-2xl lg:right-[-4%] lg:w-[60vw]" />
-        <div className="absolute bottom-[-20%] left-[-10%] h-[70vh] w-[60vw] rounded-full bg-[radial-gradient(closest-side,rgba(90,20,120,0.25),transparent)] blur-2xl" />
-      </motion.div>
-      <Particles className="z-[1]" />
-      <div aria-hidden className="absolute inset-0 z-[1] overflow-hidden">
-        <span className="light-streak left-[40%] top-[22%] w-[50vw]" style={{ animationDelay: '1.2s' }} />
-        <span className="light-streak left-[30%] top-[64%] w-[40vw]" style={{ animationDelay: '3.6s' }} />
-        <span className="light-streak left-[55%] top-[44%] w-[30vw]" style={{ animationDelay: '5.2s' }} />
-      </div>
-
-      {/* portrait */}
-      <motion.div
-        className="absolute inset-x-0 top-12 z-[2] flex h-[64svh] items-end justify-center sm:h-[70svh] lg:bottom-0 lg:left-auto lg:right-[3vw] lg:top-20 lg:h-auto lg:w-[54vw] xl:right-[6vw] xl:w-[48vw]"
-        style={{ y: imgY, scale: imgScale, opacity: fade }}
-      >
-        <motion.div
-          className="relative h-full w-full lg:h-[86vh]"
-          style={{ rotateY: imgRotY, rotateX: imgRotX, x: imgShiftX, transformPerspective: 1200 }}
-          initial={{ clipPath: 'inset(100% -30% -10% -30%)', opacity: 0 }}
-          animate={{ clipPath: 'inset(-30% -30% -10% -30%)', opacity: 1 }}
-          transition={{ duration: 1.6, ease: EASE, delay: 0.1 }}
-        >
-          {/* rim light ring */}
-          <div aria-hidden className="absolute bottom-[8%] left-1/2 h-[78%] w-[78%] -translate-x-1/2 rounded-full border border-crimson-2/20 shadow-[0_0_120px_rgba(229,19,43,0.35),inset_0_0_80px_rgba(229,19,43,0.18)]" />
-          <img
-            src={profile.portrait.src}
-            srcSet={profile.portrait.srcSet}
-            sizes="(max-width: 1024px) 100vw, 54vw"
-            alt={profile.portrait.alt}
-
-            className="absolute bottom-0 left-1/2 h-full w-auto max-w-none -translate-x-1/2 object-contain object-bottom drop-shadow-[0_30px_60px_rgba(0,0,0,0.6)] [mask-image:linear-gradient(to_bottom,black_62%,transparent_97%)]"
-          />
-          {/* crimson rim light on the image edge */}
-          <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_80%_30%,rgba(255,61,90,0.16),transparent_70%)] mix-blend-screen" />
-
-        </motion.div>
-      </motion.div>
-
-      {/* readability gradients */}
-      <div aria-hidden className="absolute inset-x-0 top-[40svh] z-[3] h-[36svh] bg-gradient-to-b from-transparent via-ink/70 to-ink lg:hidden" />
-      <div aria-hidden className="absolute inset-0 z-[3] hidden bg-[linear-gradient(90deg,var(--color-ink)_0%,rgba(7,7,10,0.7)_32%,transparent_58%)] lg:block" />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 z-[3] h-48 bg-gradient-to-t from-ink to-transparent" />
-
-      {/* copy */}
-      <motion.div
-        className="gutter relative z-[4] flex min-h-[100svh] flex-col justify-end pb-16 pt-[54svh] sm:pb-20 lg:max-w-[52vw] lg:justify-center lg:pb-0 lg:pt-24"
-        style={{ y: textY, opacity: fade }}
-        variants={container}
-        initial="hidden"
-        animate="show"
-      >
-        <motion.div variants={item} className="mb-3 text-lg">
-          <SeriesMark />
-        </motion.div>
-        <motion.h1 variants={item} className="font-display leading-[0.82] tracking-[0.02em] text-bone" style={{ fontSize: 'clamp(4rem, 12vw, 11rem)' }}>
-          <span className="shimmer-text">{profile.firstName}</span>
-        </motion.h1>
-        <motion.p variants={item} className="mt-1 font-sans text-sm font-bold tracking-[0.62em] text-crimson-2 sm:text-base">
-          {profile.seriesTag}
-        </motion.p>
-
-        <motion.div variants={item} className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-medium text-mist">
-          <span className="rounded border border-white/25 px-1.5 py-px text-[10px] font-bold tracking-wider text-bone">{degreeShort}</span>
-          {meta.map((m) => (
-            <span key={m} className="flex items-center gap-3">
-              <span className="h-1 w-1 rounded-full bg-smoke" />
-              {m}
-            </span>
-          ))}
-        </motion.div>
-
-        <motion.p variants={item} className="mt-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-bone/90 sm:text-xs sm:tracking-[0.34em]">
-          {profile.tagline.join(' • ')}
-        </motion.p>
-
-        <motion.p variants={item} className="mt-4 max-w-xl text-[15px] leading-relaxed text-bone/80 sm:text-base">
-          {profile.intro}
-        </motion.p>
-
-        <motion.div variants={item} className="mt-8 flex flex-wrap items-center gap-3">
-          <Magnetic>
-            <button
-              type="button"
-              data-cursor="play"
-              onClick={onPlay}
-              className="flex min-h-12 items-center gap-3 rounded-md bg-bone px-6 py-3 text-[15px] font-bold text-ink transition hover:bg-white sm:px-8"
-            >
-              <span className="text-lg">▶</span> Play Intro
-            </button>
-          </Magnetic>
-          <Magnetic>
-            {profileId === 'recruiter' ? (
-              <button type="button" onClick={onResume} className="glass flex min-h-12 items-center gap-3 rounded-md px-6 py-3 text-[15px] font-semibold text-bone transition hover:bg-white/15 sm:px-8">
-                <span className="text-lg">⤓</span> View Resume
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={() => scrollTo('#originals')}
-                className="glass flex min-h-12 items-center gap-3 rounded-md px-6 py-3 text-[15px] font-semibold text-bone transition hover:bg-white/15 sm:px-8"
-              >
-                <span className="text-xl leading-none">＋</span> My Work
-              </button>
-            )}
-          </Magnetic>
-          <button
-            type="button"
-            onClick={() => scrollTo('#about')}
-            aria-label="More info"
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-white/30 text-lg text-bone transition hover:border-bone hover:bg-white/10"
-          >
-            ⓘ
-          </button>
-        </motion.div>
-      </motion.div>
-
-      <motion.div aria-hidden className="pointer-events-none absolute inset-0 z-[5] bg-ink" style={{ opacity: blackout }} />
-    </section>
+    <div className="socials">
+      <a href={profile.links.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+        <Github />
+      </a>
+      <a href={profile.links.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+        <Linkedin />
+      </a>
+      <a href={'mailto:' + profile.email} aria-label="Email">
+        <Mail />
+      </a>
+    </div>
   );
 }
 
+// A normalized outline for the square portrait, keeping the original photo intact.
+const silhouette =
+  'M0 600V500Q10 464 24 423Q29 377 44 372Q52 365 198 321Q220 305 233 289L233 267L222 247Q214 253 208 249Q187 229 191 204Q194 197 204 202Q187 147 201 109Q203 91 226 79Q244 65 273 66Q298 52 345 70Q377 77 398 111Q408 132 400 150L387 204Q399 194 399 207Q398 233 386 248L379 251Q374 264 356 280L354 305Q366 327 385 334L524 385Q534 389 538 429L580 600Z';
+
+function Orbit() {
+  const scene = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = scene.current;
+    if (!el || !window.matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches) return;
+    const move = (e: PointerEvent) => {
+      el.style.setProperty('--dx', (e.clientX / window.innerWidth - 0.5) * 18 + 'px');
+      el.style.setProperty('--dy', (e.clientY / window.innerHeight - 0.5) * 14 + 'px');
+    };
+    window.addEventListener('pointermove', move);
+    return () => window.removeEventListener('pointermove', move);
+  }, []);
+  return (
+    <div className="orbit" ref={scene}>
+      <div className="aura" />
+      <svg viewBox="0 0 600 600" className="orbit-lines" fill="none" aria-hidden>
+        <defs>
+          <linearGradient id="rim" x1="0" y1="1" x2="1" y2="0">
+            <stop stopColor="#456aff" stopOpacity="0" />
+            <stop offset=".33" stopColor="#718bff" stopOpacity=".6" />
+            <stop offset=".64" stopColor="#999fff" stopOpacity=".15" />
+            <stop offset=".9" stopColor="#bde5ff" />
+            <stop offset="1" stopColor="#7586ff" stopOpacity=".2" />
+          </linearGradient>
+          <path id="glint" d="M-13 0 Q0 -.8 0 -15 Q.8 0 13 0 Q0 .8 0 15 Q-.8 0 -13 0" fill="white" />
+        </defs>
+        {[218, 247, 278].map((r, i) => (
+          <circle
+            key={r}
+            cx="300"
+            cy="324"
+            r={r}
+            stroke="url(#rim)"
+            opacity={1 - i * 0.27}
+            strokeWidth={i === 0 ? 1.8 : 0.9}
+            strokeDasharray={i === 2 ? '2 6' : undefined}
+          />
+        ))}
+        <ellipse cx="300" cy="327" rx="392" ry="117" transform="rotate(-27 300 327)" stroke="url(#rim)" />
+        <ellipse
+          cx="300"
+          cy="327"
+          rx="406"
+          ry="126"
+          transform="rotate(-27 300 327)"
+          stroke="url(#rim)"
+          opacity=".36"
+        />
+        {[
+          [113, 163, 1],
+          [512, 269, 0.62],
+          [571, 109, 1.35],
+          [44, 326, 0.55],
+          [432, 61, 0.44],
+          [157, 308, 0.4],
+        ].map(([x, y, s]) => (
+          <use key={x} href="#glint" transform={`translate(${x},${y}) scale(${s})`} />
+        ))}
+      </svg>
+      <svg className="portrait" viewBox="0 0 600 600" role="img" aria-label={profile.portrait.alt}>
+        <defs>
+          <clipPath id="suit">
+            <path d={silhouette} />
+          </clipPath>
+        </defs>
+        <image href={profile.portrait.large} width="600" height="600" clipPath="url(#suit)" />
+      </svg>
+    </div>
+  );
+}
+
+export default function Hero({ onPlay, onResume }: { onPlay: () => void; onResume: () => void }) {
+  const { scrollTo } = useSmoothScroll();
+  return (
+    <section id="top" className="hero">
+      <div className="sky" aria-hidden>
+        <Particles count={165} color="180,210,255" />
+      </div>
+      <div className="wrap">
+        <div className="hero-grid">
+          <div className="hero-copy">
+            <div className="status">
+              <i />
+              Open to opportunities
+            </div>
+            <h1>
+              {profile.fullName}
+              <span>.</span>
+            </h1>
+            <h2>Aspiring Full-Stack Developer</h2>
+            <p>
+              I'm a final-year BCA student in Bengaluru. I build web apps to track attendance and connect blood
+              donors.
+            </p>
+            <div className="actions">
+              <button className="pill primary" onClick={() => scrollTo('#originals')}>
+                View projects <ArrowDown />
+              </button>
+              <button className="pill frost" onClick={onResume}>
+                Résumé <FileText />
+              </button>
+            </div>
+            <div className="links">
+              <SocialLinks />
+              <button onClick={onPlay}>
+                <Play fill="currentColor" />
+                Play intro
+              </button>
+            </div>
+          </div>
+          <Orbit />
+        </div>
+        <div className="stats">
+          {stats.map(({ Icon, value, label, id }) => (
+            <button key={id} className="frost stat" onClick={() => scrollTo('#' + id)}>
+              <span className="tile">
+                <Icon />
+              </span>
+              <span>
+                <strong>{String(value).padStart(2, '0')}</strong>
+                {label}
+              </span>
+              <ArrowUpRight className="stat-arrow" />
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
