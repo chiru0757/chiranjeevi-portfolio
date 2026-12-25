@@ -33,14 +33,14 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   }, [reduced]);
 
   const scrollTo = useCallback<ScrollApi['scrollTo']>((target, opts = {}) => {
-    const offset = opts.offset ?? -72;
+    const offset = opts.offset ?? -(document.querySelector('header.mast')?.clientHeight ?? 72);
     const el = typeof target === 'string' ? document.querySelector<HTMLElement>(target) : target;
     if (el === null) return;
+    const top = (typeof el === 'number' ? el : el.getBoundingClientRect().top + window.scrollY) + offset;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(el, { offset, immediate: opts.immediate, duration: 1.4 });
+      lenisRef.current.scrollTo(top, { immediate: opts.immediate, duration: 0.82 });
     } else {
-      const top = typeof el === 'number' ? el : el.getBoundingClientRect().top + window.scrollY + offset;
-      window.scrollTo({ top, behavior: opts.immediate ? 'auto' : 'smooth' });
+      window.scrollTo({ top, behavior: 'instant' });
     }
   }, []);
 

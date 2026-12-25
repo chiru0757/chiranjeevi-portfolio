@@ -73,57 +73,14 @@ export function Tilt({
   );
 }
 
-/** Word-by-word blur-to-focus reveal for headings. */
-export function RevealText({ text, className = '', delay = 0, as = 'span' }: { text: string; className?: string; delay?: number; as?: 'span' | 'h2' | 'h3' | 'p' }) {
-  const Tag = motion[as];
-  const words = text.split(' ');
-  return (
-    <Tag
-      className={className}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: '-4% 0px' }}
-      transition={{ staggerChildren: 0.06, delayChildren: delay }}
-      aria-label={text}
-    >
-      {words.map((w, i) => (
-        <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.08em] align-bottom">
-          <motion.span
-            className="inline-block"
-            variants={{
-              hidden: { y: '105%', opacity: 0, filter: 'blur(8px)' },
-              show: { y: '0%', opacity: 1, filter: 'blur(0px)', transition: { duration: 0.9, ease: EASE } },
-            }}
-          >
-            {w}
-            {i < words.length - 1 ? ' ' : ''}
-          </motion.span>
-        </span>
-      ))}
-    </Tag>
-  );
-}
-
-/** Small kicker + big title used at the top of every section. */
 export function SectionHeading({ kicker, title, aside }: { kicker: string; title: string; aside?: ReactNode }) {
-  return (
-    <div className="gutter mb-6 flex flex-wrap items-end justify-between gap-4 md:mb-9">
-      <div>
-        <motion.div
-          initial={{ opacity: 0, x: -16 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: EASE }}
-          className="mb-2 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.32em] text-crimson-2"
-        >
-          <span className="h-px w-8 bg-crimson-2" />
-          {kicker}
-        </motion.div>
-        <RevealText as="h2" text={title} className="font-display text-[clamp(2.4rem,6vw,5rem)] leading-[0.9] tracking-wide text-bone" />
-      </div>
-      {aside}
+  return <div className="gutter section-title">
+    <div>
+      <div className="eyebrow">{kicker}</div>
+      <h2>{title}</h2>
     </div>
-  );
+    {aside}
+  </div>;
 }
 
 /** Lightweight drifting dust particles on a canvas — pauses when off screen. */

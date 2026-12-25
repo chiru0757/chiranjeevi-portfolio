@@ -1,73 +1,49 @@
-import { useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { seasons } from '../data/portfolio';
-import { EASE, SectionHeading } from './fx';
-import EpisodeCard from './EpisodeCard';
-import { RailButtons } from './Rail';
+import { SectionHeading } from './fx';
 
 export default function Seasons() {
-  const [active, setActive] = useState(seasons.length - 2);
+  const [active, setActive] = useState(0);
   const season = seasons[active];
-  const rail = useRef<HTMLDivElement>(null);
-
   return (
     <>
-      <SectionHeading
-        kicker={`${seasons.length} Seasons`}
-        title="My Journey"
-        aside={<p className="max-w-xs text-sm text-mist">Every stage of the resume, told as a season — select one to see its episodes.</p>}
-      />
-
-      {/* season selector */}
-      <div className="rail gutter mb-8 flex gap-2 overflow-x-auto" role="tablist" aria-label="Seasons">
-        {seasons.map((s, i) => (
-          <button
-            key={s.number}
-            role="tab"
-            aria-selected={i === active}
-            type="button"
-            onClick={() => {
-              setActive(i);
-              rail.current?.scrollTo({ left: 0, behavior: 'smooth' });
-            }}
-            className={`relative shrink-0 rounded-full px-4 py-2.5 text-left transition ${i === active ? 'text-ink' : 'text-mist hover:text-bone'}`}
-          >
-            {i === active && <motion.span layoutId="season-pill" className="absolute inset-0 rounded-full bg-bone" transition={{ duration: 0.5, ease: EASE }} />}
-            <span className="relative block text-[10px] font-bold tracking-[0.24em]">SEASON {String(s.number).padStart(2, '0')}</span>
-            <span className="relative block whitespace-nowrap text-sm font-semibold">{s.title}</span>
-          </button>
-        ))}
-      </div>
-
-      <AnimatePresence mode="wait">
+      <SectionHeading kicker="Four chapters" title="My journey" />
+      <div className="gutter">
+        <div className="switches">
+          {seasons.map((s, i) => (
+            <button className="pill frost" key={s.number} aria-pressed={active === i} onClick={() => setActive(i)}>
+              {s.title}
+            </button>
+          ))}
+        </div>
         <motion.div
           key={season.number}
-          initial={{ opacity: 0, x: 40, filter: 'blur(8px)' }}
-          animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
-          exit={{ opacity: 0, x: -40, filter: 'blur(8px)' }}
-          transition={{ duration: 0.55, ease: EASE }}
+          className="timeline frost"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
         >
-          <div className="gutter mb-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-            <h3 className="font-display text-4xl tracking-wide text-bone sm:text-5xl">
-              <span className="text-outline mr-3">S{String(season.number).padStart(2, '0')}</span>
-              {season.title}
-            </h3>
-            <span className="text-sm text-mist">
-              {season.period} · {season.episodes.length} {season.episodes.length === 1 ? 'Episode' : 'Episodes'}
-            </span>
+          <div>
+            <div className="eyebrow">{season.period}</div>
+            <h3>{season.title}</h3>
+            <p>{season.synopsis}</p>
           </div>
-          <p className="gutter max-w-3xl text-[15px] leading-relaxed text-bone/75">{season.synopsis}</p>
-
-          <div className="group/rail relative">
-            <div ref={rail} className="rail gutter flex snap-x snap-mandatory gap-4 overflow-x-auto py-8 [perspective:1200px]">
-              {season.episodes.map((e, i) => (
-                <EpisodeCard key={e.code} episode={e} index={i} />
-              ))}
-            </div>
-            <RailButtons rail={rail} />
+          <div>
+            {season.episodes.map((e) => (
+              <article key={e.code}>
+                <div className="eyebrow">{e.runtime}</div>
+                <h4>{e.title}</h4>
+                <p>{e.description}</p>
+                <div className="chips">
+                  {e.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
+              </article>
+            ))}
           </div>
         </motion.div>
-      </AnimatePresence>
+      </div>
     </>
   );
 }

@@ -108,7 +108,7 @@ export default function PlayIntro({ onClose }: { onClose: () => void }) {
           className="h-[88vh] w-auto max-w-none object-contain [mask-image:linear-gradient(to_bottom,black_60%,transparent)]"
         />
       </motion.div>
-      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_45%,rgba(120,10,25,0.35),transparent_70%)]" />
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_45%,rgba(36,66,140,0.35),transparent_70%)]" />
 
       {/* progress bars */}
       {phase !== 'zoom' && (
@@ -125,7 +125,7 @@ export default function PlayIntro({ onClose }: { onClose: () => void }) {
       )}
 
       {/* reel */}
-      <div className="relative z-10 flex h-full items-center justify-center px-6 text-center">
+      <div className="pointer-events-none relative z-10 flex h-full items-center justify-center px-6 text-center">
         <AnimatePresence mode="wait">
           {phase === 'reel' && (
             <motion.div
@@ -139,7 +139,7 @@ export default function PlayIntro({ onClose }: { onClose: () => void }) {
               <p className="mb-4 text-[11px] font-bold uppercase tracking-[0.5em] text-crimson-2 sm:text-xs">
                 Episode {String(index + 1).padStart(2, '0')} · {slide.kicker}
               </p>
-              <h2 className="font-display leading-[0.88] text-bone" style={{ fontSize: 'clamp(3rem, 10vw, 8.5rem)' }}>
+              <h2 className="font-display leading-[0.88] text-bone" style={{ fontSize: 'min(9vw, 12vh)' }}>
                 {slide.title}
               </h2>
               <div className="mt-6 space-y-2">
@@ -210,7 +210,7 @@ export default function PlayIntro({ onClose }: { onClose: () => void }) {
           data-cursor="close"
           className="rounded-full bg-bone px-5 py-2.5 text-xs font-bold tracking-[0.18em] text-ink transition hover:bg-white"
         >
-          BACK TO BROWSE
+          BACK TO PORTFOLIO
         </button>
       </div>
     </motion.div>
