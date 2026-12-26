@@ -23,7 +23,7 @@ const PlayIntro = lazy(() => import('./components/PlayIntro'));
 const ProjectModal = lazy(() => import('./components/ProjectModal'));
 const ResumeModal = lazy(() => import('./components/ResumeModal'));
 
-type Stage = 'opening' | 'profiles' | 'home';
+type Stage = 'replay' | 'opening' | 'profiles' | 'home';
 
 const STORAGE_KEY = 'chiranjeevi-portfolio-profile';
 
@@ -46,7 +46,7 @@ export default function App() {
 
 function Series() {
   const stored = readStoredProfile();
-  const [stage, setStage] = useState<Stage>('home');
+  const [stage, setStage] = useState<Stage>(() => window.location.hash || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'home' : 'opening');
   const [profileId, setProfileId] = useState<ProfileId>(stored ?? 'chiranjeevi');
   const [playing, setPlaying] = useState(false);
   const [project, setProject] = useState<Project | null>(null);
@@ -105,7 +105,9 @@ function Series() {
   return (
     <LayoutGroup>
       <AnimatePresence>
-        {stage === 'opening' && <OpeningSequence key="opening" onDone={() => setStage('profiles')} />}
+        {(stage === 'opening' || stage === 'replay') && (
+          <OpeningSequence key="opening" onDone={() => setStage(stage === 'replay' ? 'profiles' : 'home')} />
+        )}
         {stage === 'profiles' && <ProfileSelector key="profiles" onPick={pickProfile} />}
       </AnimatePresence>
 
@@ -123,7 +125,7 @@ function Series() {
             <FinalCTA
               onReplay={() => {
                 window.scrollTo(0, 0);
-                setStage('opening');
+                setStage('replay');
               }}
             />
           </main>
