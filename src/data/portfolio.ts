@@ -24,7 +24,7 @@ export const profile = {
   ],
 
   intro:
-    'A final-year Bachelor of Computer Applications student at RNS First Grade College, interested in software development, problem-solving and building practical technology solutions. Experienced in college leadership, event coordination and student volunteering.',
+    'Final-year BCA student with internship experience in IT and full-stack development. Skilled in Python, JavaScript and React, with proven leadership in campus recruitment and technical event coordination. A proactive problem-solver with strong communication skills and a commitment to continuous learning.',
 
   location: 'Bengaluru, Karnataka',
 
@@ -35,7 +35,8 @@ export const profile = {
     github: 'https://github.com/chiru0757',
   },
 
-  resumePdf: '/chiranjeevi-portfolio/assets/Chiranjeevi_Resume.pdf',
+  resumePdf: '/chiranjeevi-portfolio/assets/Chiranjeevi_Resume.pdf?v=b1461c6041',
+  resumePreview: '/chiranjeevi-portfolio/assets/Chiranjeevi_Resume.webp?v=b1461c6041',
 
   portrait: {
   large: '/chiranjeevi-portfolio/assets/portrait-1100.webp',

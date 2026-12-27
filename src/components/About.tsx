@@ -12,15 +12,8 @@ export default function About() {
           <div className="eyebrow">
             <MapPin /> {profile.location}
           </div>
-          <h3>On campus and in code.</h3>
-          <p>
-            I’m pursuing a Bachelor of Computer Applications at {college.school}. I enjoy working with Python, C++
-            and HTML, and I’m learning how to connect a web interface to a database.
-          </p>
-          <p>
-            As a Career Development Cell coordinator, I help organise placement drives. I’ve also served as
-            technical head and helped run our college festival, Aarohi, twice.
-          </p>
+          <h3>Professional summary</h3>
+          <p>{profile.intro}</p>
           <div className="chips">
             {profile.interests.map((t) => (
               <span key={t}>{t}</span>
