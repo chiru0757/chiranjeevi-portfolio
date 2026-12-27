@@ -1,23 +1,33 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { sectionMeta, viewerProfiles, type ProfileId, type SectionId } from '../data/portfolio';
+import { ArrowUpRight } from 'lucide-react';
+import { sectionMeta, type ProfileId, type SectionId, type Project } from '../data/portfolio';
 import { useSmoothScroll } from '../hooks/smoothScroll';
-import ContinueWatching from './ContinueWatching';
+import ExploreMenu, { DialIcon } from './ExploreMenu';
 
 export default function Navbar({
   order,
   profileId,
   onSwitch,
+  onProject,
+  onResume,
 }: {
   order: SectionId[];
+  onProject: (project: Project) => void;
+  onResume: () => void;
   profileId: ProfileId;
   onSwitch: (id: ProfileId) => void;
 }) {
   const { scrollTo } = useSmoothScroll();
   const [active, setActive] = useState('top');
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(() => window.location.hash === '#explore');
+  const close = () => {
+    if (window.location.hash === '#explore') {
+      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+    }
+    setOpen(false);
+  };
   const [solid, setSolid] = useState(false);
-  const header = useRef<HTMLElement>(null);
+
   const toggle = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     const update = () => {
@@ -32,25 +42,23 @@ export default function Navbar({
           .pop() || 'top',
       );
     };
-    const dismiss = (e: PointerEvent) => {
-      if (!header.current?.contains(e.target as Node)) setOpen(false);
-    };
-    const escape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && open) {
-        setOpen(false);
+    const shortcut = (e: KeyboardEvent) => {
+      if (!e.defaultPrevented && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && !e.repeat &&
+          !document.querySelector('dialog[open], [aria-modal="true"]') &&
+          !(e.target instanceof HTMLElement && e.target.closest('input,textarea,select,[contenteditable]'))) {
+        e.preventDefault();
         toggle.current?.focus();
+        setOpen(true);
       }
     };
     update();
     window.addEventListener('scroll', update);
-    window.addEventListener('pointerdown', dismiss);
-    window.addEventListener('keydown', escape);
+    window.addEventListener('keydown', shortcut);
     return () => {
       window.removeEventListener('scroll', update);
-      window.removeEventListener('pointerdown', dismiss);
-      window.removeEventListener('keydown', escape);
+      window.removeEventListener('keydown', shortcut);
     };
-  }, [order, open]);
+  }, [order]);
   const go = (id: string) => {
     setOpen(false);
     scrollTo('#' + id, id === 'top' ? { offset: 0 } : {});
@@ -61,7 +69,7 @@ export default function Navbar({
     </button>
   );
   return (
-    <header ref={header} className={'mast' + (solid || open ? ' solid' : '')}>
+    <header className={'mast' + (solid || open ? ' solid' : '')}>
       <div className="wrap mast-row">
         <button className="wordmark" onClick={() => go('top')} aria-label="Chiranjeevi home">
           <img src="/chiranjeevi-portfolio/favicon.svg" width="38" height="38" alt="" />
@@ -78,35 +86,27 @@ export default function Navbar({
             Let's talk <ArrowUpRight />
           </button>
           <button
-            className="menu-toggle"
-            aria-label={open ? 'Close menu' : 'Open menu'}
+            className="dial-trigger"
+            aria-label="Explore portfolio"
+            aria-haspopup="dialog"
+            aria-keyshortcuts="Control+k Meta+k"
             ref={toggle}
             aria-expanded={open}
-            onClick={() => setOpen(!open)}
+            onClick={() => setOpen(true)}
           >
-            {open ? <X /> : <Menu />}
+            <DialIcon /> Explore <kbd>{/Mac/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}</kbd>
           </button>
         </div>
         {open && (
-          <div className="dropdown frost" data-lenis-prevent>
-            <ContinueWatching order={order} onGo={go} />
-            <p className="eyebrow">Viewing mode</p>
-            <div className="modes">
-              {viewerProfiles.map((p) => (
-                <button
-                  key={p.id}
-                  title={p.blurb}
-                  aria-pressed={profileId === p.id}
-                  onClick={() => {
-                    setOpen(false);
-                    onSwitch(p.id);
-                  }}
-                >
-                  {p.name}
-                </button>
-              ))}
-            </div>
-          </div>
+          <ExploreMenu
+            order={order}
+            profileId={profileId}
+            onClose={close}
+            onGo={go}
+            onSwitch={onSwitch}
+            onProject={onProject}
+            onResume={onResume}
+          />
         )}
       </div>
     </header>

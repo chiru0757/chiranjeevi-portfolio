@@ -71,6 +71,8 @@ function ResumeImage() {
   return (
     <img
       src={profile.resumePreview}
+      width={1662}
+      height={2350}
       alt="K. Chiranjeevi’s one-page résumé. Open the PDF for selectable text and links."
       className="block w-full"
       loading="lazy"

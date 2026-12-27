@@ -21,7 +21,7 @@ export default function About() {
           </div>
         </article>
         <div className="about-side">
-          <article className="frost">
+          <article id="education" className="frost">
             <GraduationCap />
             <div>
               <h3>{college.school}</h3>

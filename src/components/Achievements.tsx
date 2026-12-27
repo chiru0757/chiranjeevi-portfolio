@@ -169,7 +169,7 @@ export default function Achievements() {
         {selected !== null && (
           <CertificatePreview list={list} initial={selected} onClose={() => setSelected(null)} />
         )}
-        <h3 className="subhead">Achievements & activities</h3>
+        <h3 id="activities" className="subhead">Achievements & activities</h3>
         <div className="activities frost">
           {achievements.map((a) => (
             <details key={a.id}>

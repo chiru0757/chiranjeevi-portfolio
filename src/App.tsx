@@ -113,7 +113,7 @@ function Series() {
 
       {stage === 'home' && (
         <>
-          <Navbar order={order} profileId={profileId} onSwitch={pickProfile} />
+          <Navbar order={order} profileId={profileId} onSwitch={pickProfile} onProject={setProject} onResume={() => setResumeOpen(true)} />
           <main>
             <Hero key={`hero-${profileId}`} onPlay={() => setPlaying(true)} onResume={() => setResumeOpen(true)} />
 
