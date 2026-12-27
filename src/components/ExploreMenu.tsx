@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import {
   ArrowUpRight, Award, BriefcaseBusiness, CodeXml, Download, Eye, FileText, FolderCode,
+  CalendarCheck2, Droplet, Github, House, Linkedin, Route, Trophy,
   GraduationCap, List, Mail, Maximize2, Minimize2, Moon, Sparkles, Sun, UserRound, X,
 } from 'lucide-react';
 import { profile, projects, viewerProfiles, type ProfileId, type Project, type SectionId } from '../data/portfolio';
@@ -36,10 +37,10 @@ function point(deg: number, radius: number) {
 }
 
 // The pointer hit area follows the wedge, including the hole around the logo.
-function wedge(angle: number) {
+function wedge(angle: number, width = 45, inner = 19) {
   const arc = (radius: number) => Array.from({length: 25}, (_, i) =>
-    point(angle + (i / 24 - 0.5) * 45, radius).map(n => n.toFixed(3) + '%').join(' '));
-  return 'polygon(' + [...arc(50), ...arc(19).reverse()].join(',') + ')';
+    point(angle + (i / 24 - 0.5) * width, radius).map(n => n.toFixed(3) + '%').join(' '));
+  return 'polygon(' + [...arc(50), ...arc(inner).reverse()].join(',') + ')';
 }
 const slices = sections.map((s, i) => {
   const [x,y] = point(i * 45, 35);
@@ -72,12 +73,66 @@ export default function ExploreMenu({ order, profileId, onGo, onClose, onSwitch,
   const [list, setList] = useState(false);
   const [theme, setTheme] = useState(() => Math.max(0, themes.indexOf(preference('theme') || '')));
   const [compact, setCompact] = useState(() => preference('size') === 'small');
-  const [selected, setSelected] = useState<number | null>(null);
-  const [hover, setHover] = useState<number | null>(null);
-  const current = selected === null ? null : slices[selected];
-  const lit = hover ?? selected;
-  const accent = lit === null ? '#8cbaff' : slices[lit].tint;
+  const [selected, setSelected] = useState(3);
+  const [pinned, setPinned] = useState(false);
+  const [rotation, setRotation] = useState(45);
+  const [dragging, setDragging] = useState(false);
+  const [shortcut, setShortcut] = useState('');
+  const gesture = useRef<{
+    id: number; x: number; y: number; last: number; turn: number; start: number; index: number;
+  } | null>(null);
+  const dragged = useRef(false);
+  const current = slices[selected];
+  const accent = current.tint;
+  const angle = selected * 45 + rotation;
+  const lastWheel = useRef(-Infinity);
 
+  function select(index: number, pin: boolean) {
+    setSelected((index + 8) % 8);
+    setPinned(pin);
+    setShortcut('');
+  }
+
+  function spin(delta: number) {
+    setRotation(r => Math.round(r / 45) * 45 + delta * 45);
+    select(selected - delta, true);
+  }
+
+  // Treat the ring as a physical dial: its labels stay upright as the rim moves.
+  function startDrag(e: React.PointerEvent<HTMLButtonElement>, index: number) {
+    if (!e.isPrimary || e.button !== 0) return;
+    const box = e.currentTarget.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    dragged.current = false;
+    gesture.current = {
+      id:e.pointerId, x, y, index, start:rotation, turn:0,
+      last:Math.atan2(e.clientY - y, e.clientX - x),
+    };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  }
+  function drag(e: React.PointerEvent<HTMLButtonElement>) {
+    const g = gesture.current;
+    if (!g || g.id !== e.pointerId) return;
+    const a = Math.atan2(e.clientY - g.y, e.clientX - g.x);
+    const change = a - g.last;
+    g.last = a;
+    if (Math.hypot(e.clientY - g.y, e.clientX - g.x) < 35) return;
+    g.turn += Math.atan2(Math.sin(change), Math.cos(change)) * 180 / Math.PI;
+    if (!dragged.current && Math.abs(g.turn) < 5) return;
+    dragged.current = true;
+    setDragging(true);
+    setRotation(g.start + g.turn);
+    select(g.index, true);
+  }
+  function release(e: React.PointerEvent<HTMLButtonElement>) {
+    const g = gesture.current;
+    if (!g || g.id !== e.pointerId) return;
+    gesture.current = null;
+    if (!dragged.current) return;
+    setRotation(g.start + Math.round(g.turn / 45) * 45);
+    setDragging(false);
+  }
   useLayoutEffect(() => {
     const el = dialog.current!;
     lock();
@@ -98,26 +153,43 @@ export default function ExploreMenu({ order, profileId, onGo, onClose, onSwitch,
       target.focus({preventScroll: true});
     }
   });
-  const jump = (id: string, label: string) => <button onClick={() => go(id)}>{label}</button>;
-  const extra = {
-    about: <>{jump('journey', 'Journey')}{jump('picks', 'Highlights')}</>,
-    education: <>{jump('journey', 'Journey')}{jump('story', 'Résumé')}</>,
-    experience: <>{jump('originals', 'Projects')}{jump('skills', 'Skills')}</>,
-    originals: projects.map(p => <button key={p.id} title={p.title} onClick={() => finish(() => onProject(p))}>
-      {p.id === 'attendance-management' ? 'Attendance' : p.title.replace(/ Website$/, '')}
-    </button>),
-    skills: <>{jump('originals', 'Projects')}{jump('moments', 'Certificates')}</>,
-    moments: <>{jump('activities', 'Activities')}{jump('picks', 'Highlights')}</>,
-    story: <>
-      <button onClick={() => finish(onResume)}><Eye />Preview</button>
-      <a href={profile.resumePdf} download="Chiranjeevi_Resume.pdf"><Download />PDF</a>
-    </>,
-    contact: <>
-      <a href={'mailto:' + profile.email}>Email</a>
-      <a href={profile.links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-      <a href={profile.links.github} target="_blank" rel="noreferrer">GitHub</a>
-    </>,
+  type Action = {
+    label: string; Icon: typeof Mail; color: string; run?: () => void; href?: string; download?: string;
   };
+  function jump(id: string, label: string, Icon: typeof Mail, color: string): Action {
+    return {label, Icon, color, run: () => go(id)};
+  }
+  const journey = jump('journey', 'Journey', Route, '#79bdff');
+  const highlights = jump('picks', 'Highlights', Sparkles, '#ffca76');
+  const work = jump('originals', 'Projects', FolderCode, '#ffca76');
+  const related: Record<typeof current.id, Action[]> = {
+    about: [journey, highlights],
+    education: [journey, jump('story','Résumé',FileText,'#bf96ff')],
+    experience: [work, jump('skills','Skills',CodeXml,'#ff887a')],
+    originals: projects.map(p => {
+      const attendance = p.id === 'attendance-management';
+      return {
+        label: attendance ? 'Attendance' : p.title.replace(/ Website$/, ''),
+        Icon: attendance ? CalendarCheck2 : Droplet,
+        color: attendance ? '#74d9ff' : '#ff839f',
+        run: () => finish(() => onProject(p)),
+      };
+    }),
+    skills: [work, jump('moments','Certificates',Award,'#ff8fc5')],
+    moments: [jump('activities','Activities',Trophy,'#66eddb'), highlights],
+    story: [
+      {label:'Preview', Icon:Eye, color:'#6ee7ce', run:() => finish(onResume)},
+      {label:'Download', Icon:Download, color:'#8cc6ff', href:profile.resumePdf, download:'Chiranjeevi_Resume.pdf'},
+    ],
+    contact: [
+      {label:'Email', Icon:Mail, color:'#ff8fc5', href:'mailto:' + profile.email},
+      {label:'LinkedIn', Icon:Linkedin, color:'#70d5ff', href:profile.links.linkedin},
+      {label:'GitHub', Icon:Github, color:'#d1baff', href:profile.links.github},
+    ],
+  };
+  const actions = related[current.id].slice();
+  actions.splice(1, 0, jump(current.id, 'View', ArrowUpRight, accent));
+  const step = actions.length === 4 ? 36 : 41;
 
   return createPortal(
     <dialog ref={dialog} aria-label="Explore portfolio" className="explorer" data-lenis-prevent
@@ -135,9 +207,9 @@ export default function ExploreMenu({ order, profileId, onGo, onClose, onSwitch,
         const i = keys.indexOf(e.key);
         if (i < 0) return;
         e.preventDefault();
-        const next = ((selected ?? (i < 2 ? 0 : -1)) + (i < 2 ? 7 : 1)) % 8;
-        setHover(null);
-        setSelected(next);
+        const direction = i < 2 ? -1 : 1;
+        const next = (selected + direction + 8) % 8;
+        spin(-direction);
         e.currentTarget.querySelectorAll<HTMLButtonElement>('.slice')[next].focus();
       }}
     >
@@ -162,34 +234,71 @@ export default function ExploreMenu({ order, profileId, onGo, onClose, onSwitch,
           </div>
         ) : (
           <>
-            <nav aria-label="Portfolio wheel" className="dial" onPointerLeave={() => setHover(null)}>
-              {slices.map(({id, name, Icon, tint, clip, x, y}, i) => (
-                <button key={id} className="slice" aria-pressed={selected === i} aria-controls="dial-actions"
-                  data-lit={lit === i} style={{'--tone':tint, clipPath:clip, '--angle':i*45+'deg'} as CSSProperties}
-                  onPointerEnter={e => { if (e.pointerType === 'mouse') setHover(i); }}
-                  onClick={() => { if (selected === i) go(id); else setSelected(i); }}>
-                  <span style={{left:x, top:y}}><Icon />{name}</span>
+            <nav aria-label="Portfolio wheel" className="dial-stage" data-dragging={dragging}
+              onPointerLeave={e => {
+                if (e.pointerType === 'mouse' && !gesture.current) setPinned(false);
+              }}
+              style={{'--turn': rotation + 'deg'} as CSSProperties}>
+              <div className="dial"
+                onWheel={e => {
+                  if (e.ctrlKey || e.metaKey || gesture.current || Math.abs(e.deltaY) < 2) return;
+                  if (e.timeStamp - lastWheel.current < 130) return;
+                  lastWheel.current = e.timeStamp;
+                  spin(Math.sign(e.deltaY));
+                }}>
+                {slices.map(({id, name, Icon, tint, clip, x, y}, i) => (
+                  <button key={id} className="slice" aria-expanded={selected === i} aria-controls="dial-actions"
+                    data-lit={selected === i} style={{'--tone':tint, clipPath:clip, '--angle':i*45+'deg'} as CSSProperties}
+                    onPointerDown={e => startDrag(e,i)} onPointerMove={drag}
+                    onPointerUp={release} onPointerCancel={release} onLostPointerCapture={release}
+                    onPointerEnter={e => {
+                      if (e.pointerType === 'mouse' && !pinned && !gesture.current) select(i,false);
+                    }}
+                    onClick={e => {
+                      if (e.detail && dragged.current) return;
+                      if (selected === i && pinned) go(id);
+                      else select(i,true);
+                    }}>
+                    <span style={{left:x, top:y}}><Icon />{name}</span>
+                  </button>
+                ))}
+                <i className="dial-needle" aria-hidden style={{transform:'rotate('+selected*45+'deg)'}} />
+                <button className="dial-core" aria-label={'Go to '+current.name} onClick={() => go(current.id)}>
+                  <img src="/chiranjeevi-portfolio/favicon.svg" alt="" draggable={false} />
+                  <span key={shortcut || current.id}>{shortcut || current.name}</span>
                 </button>
-              ))}
-              <i className="dial-needle" aria-hidden style={{transform:'rotate('+(lit ?? 0)*45+'deg)',opacity:lit === null ? 0 : 1}} />
-              <button className="dial-core" aria-label={current ? 'Go to '+current.name : 'Go home'}
-                onPointerEnter={() => setHover(null)} onClick={() => go(current?.id ?? 'top')}>
-                <img src="/chiranjeevi-portfolio/favicon.svg" alt="" />
-                <span>{current?.name ?? 'Home'} <ArrowUpRight /></span>
-              </button>
+              </div>
+              <div id="dial-actions" aria-label={current.name + ' shortcuts'} role="group">
+                {!dragging && actions.map(({label, Icon, run, href, download, color}, i) => {
+                  const deg = angle + (i - (actions.length - 1)/2) * step;
+                  // Give the text under each icon extra clearance on diagonal arcs.
+                  const [x,y] = point(deg, 42.35);
+                  const shift = Math.min(1, Math.abs(x - 50) / 28) * 1.4;
+                  const view = label === 'View';
+                  const attrs = {
+                    className:'fan-action' + (view ? ' dial-go' : ''),
+                    'aria-label': view ? 'View '+current.name : label,
+                    style: {
+                      '--tone':color, '--fan-angle':deg+'deg', '--n':i,
+                      clipPath:wedge(deg, step - 1.2, 35),
+                    } as CSSProperties,
+                    onPointerEnter: () => setShortcut(label),
+                    onPointerLeave: () => setShortcut(''),
+                    onFocus: () => setShortcut(label),
+                    onBlur: () => setShortcut(''),
+                  };
+                  const content = <span style={{left:x+'%',top:(y - shift)+'%'}}><Icon />{label}</span>;
+                  const key = current.id + label + rotation;
+                  return href ? (
+                    <a {...attrs} key={key} href={href} download={download}
+                      target={href.startsWith('https:') ? '_blank' : undefined} rel="noreferrer">{content}</a>
+                  ) : <button {...attrs} key={key} onClick={run}>{content}</button>;
+                })}
+              </div>
             </nav>
-            <div id="dial-actions" aria-live="polite">
-              {current ? (
-                <div className="dial-options" key={current.id} style={{'--tone':current.tint} as CSSProperties}>
-                  <button className="dial-go" onClick={() => go(current.id)}>View {current.name}<ArrowUpRight /></button>
-                  <div>{extra[current.id]}</div>
-                </div>
-              ) : (
-                <div className="dial-hint">
-                  <strong>Choose a section</strong>
-                  <span>Select a slice to reveal its shortcuts.</span>
-                </div>
-              )}
+            <div className="dial-hint">
+              <button onClick={() => go('top')}><House /> Home</button>
+              <span>Drag to spin · Tap a slice for shortcuts</span>
             </div>
             <div className="dial-prefs">
               {themes.map((name, i) => {

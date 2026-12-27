@@ -28,7 +28,7 @@
 }
 
 dialog.explorer {
-  --diameter: clamp(294px, min(480px, 88vw, 58dvh), 90vw);
+  --diameter: clamp(300px, min(665px, 96vw, 72dvh), 96vw);
   --ink: #f3f6ff;
   --face: #10172ac9;
   --rim: #b4d2ff3d;
@@ -54,7 +54,7 @@ dialog.explorer {
   -webkit-backdrop-filter: blur(27px) saturate(130%);
   animation: dialFade .25s ease-out;
 }
-.explorer[data-compact="true"] { --diameter: clamp(288px,min(364px,78vw,49dvh),90vw) }
+.explorer[data-compact="true"] { --diameter: clamp(298px,min(480px,85vw,60dvh),96vw) }
 .explorer[data-theme="Pearl"] {
   --ink: #121e39;
   --face: #f6f9ffed;
@@ -69,7 +69,7 @@ dialog.explorer {
   max-width: 100%;
   display: grid;
   justify-items: center;
-  gap: clamp(15px,3dvh,30px);
+  gap: clamp(10px,1.6dvh,24px);
   color: white;
 }
 .dial-head {
@@ -77,10 +77,10 @@ dialog.explorer {
   justify-content: center;
   align-items: center;
   position: relative;
-  width: min(92vw, max(345px,var(--diameter)));
+  width: min(92vw, max(325px, var(--diameter) * .8));
   margin-bottom: 8px;
 }
-.dial-tabs, .dial-x, .dial-prefs, .dial-options > div {
+.dial-tabs, .dial-x, .dial-prefs {
   display: flex;
   align-items: center;
   background: #11182bd4;
@@ -89,7 +89,7 @@ dialog.explorer {
   border-radius: 40px;
   padding: 4px;
 }
-.dial-panel :is(.dial-tabs,.dial-prefs,.dial-options) :is(a,button), .dial-x {
+.dial-panel :is(.dial-tabs,.dial-prefs) :is(a,button), .dial-x {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -102,7 +102,7 @@ dialog.explorer {
   color: #cad4ea;
   white-space: nowrap;
 }
-.dial-panel :is(.dial-tabs,.dial-prefs,.dial-options) :is(a,button):is(:hover,[aria-pressed=true]), .dial-x:hover {
+.dial-panel :is(.dial-tabs,.dial-prefs) :is(a,button):is(:hover,[aria-pressed=true]), .dial-x:hover {
   background: #c2d3ff20;
   color: white;
 }
@@ -115,7 +115,7 @@ dialog.explorer {
 }
 .dial {
   position: relative;
-  width:var(--diameter);
+  width:66%;
   aspect-ratio:1;
   border-radius:50%;
   container-type:inline-size;
@@ -124,8 +124,9 @@ dialog.explorer {
   background: radial-gradient(circle,transparent 25%,#ffffff09 64%,#ffffff19),var(--face);
   box-shadow: 0 24px 66px #0007,0 0 66px color-mix(in srgb,var(--key) 20%,transparent), inset 0 1px 6px #d1e0ff30;
   outline:1px solid var(--rim);
-  transition: box-shadow .36s, width .4s var(--ease-cine);
-  animation:dialIn .56s var(--ease-cine);
+
+  transform: rotate(var(--turn));
+  transition:transform .38s var(--ease-cine),box-shadow .3s;
 }
 .dial::before,.dial::after {
   content:''; position:absolute; border-radius:50%; pointer-events:none;
@@ -171,7 +172,7 @@ dialog.explorer {
   background:conic-gradient(from calc(var(--angle) - 22.5deg),#8594b955 0 .32deg,transparent .32deg 44.68deg,#8594b955 44.68deg 45deg,transparent 45deg);
 }
 .slice:is([data-lit=true],:focus-visible)::before { opacity:1 }
-.slice[aria-pressed=true]::after { box-shadow:inset 0 0 0 3px var(--paint) }
+.slice[aria-expanded=true]::after { box-shadow:inset 0 0 0 3px var(--paint) }
 .slice span {
   position:absolute;
   transform:translate(-50%,-50%);
@@ -179,7 +180,7 @@ dialog.explorer {
   flex-direction:column;
   align-items:center;
   gap:1.55cqw;
-  font-size:clamp(10px,3cqw,14px);
+  font-size:clamp(9px,3.55cqw,14px);
   line-height:1.2;
   font-weight:570;
   letter-spacing:-.035em;
@@ -187,7 +188,7 @@ dialog.explorer {
 }
 .slice:focus-visible span { text-decoration:underline; text-underline-offset:4px }
 .slice span svg.lucide {
-  width:6.1cqw; height:6.1cqw;
+  width:7.2cqw; height:7.2cqw;
   color:var(--paint);
   filter:drop-shadow(0 1px 7px color-mix(in srgb,var(--paint) 35%,transparent));
   transition:transform .34s var(--ease-cine);
@@ -207,25 +208,11 @@ dialog.explorer {
   background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--key) 22%,transparent),transparent 74%),var(--face);
 }
 .dial-core img { width:12cqw; filter:drop-shadow(0 2px 12px #689cff55) }
-.dial-core span { display:flex; gap:3px; align-items:center; font-size:clamp(10px,3cqw,15px); font-weight:620 }
+.dial-core span { display:flex; gap:3px; align-items:center; font-size:clamp(9px,3.25cqw,15px); font-weight:620 }
 .dial-core:hover { border-color:var(--key) }
-#dial-actions { height:104px; margin-top:6px; display:grid; place-items:center }
-.dial-hint,.dial-options { display:grid; justify-items:center; gap:10px; text-align:center }
-.dial-hint strong { font:700 24px var(--font-display); letter-spacing:-.045em }
-.dial-hint span { font-size:13px; color:#c2cde2 }
-.dial-panel .dial-options .dial-go {
-  background:var(--tone); color:#08101d; font-weight:700; min-height:44px; padding-inline:22px;
-  animation:dialRise .28s var(--ease-cine);
-}
-[data-theme="Midnight"] .dial-options .dial-go { background:#e1eaff }
-.dial-panel .dial-options .dial-go:hover { color:#08101d; background:white }
-.dial-options > div { animation:dialRise .35s var(--ease-cine) }
 @media (max-height:660px) {
   .dial-panel { gap:12px }
   .dial-head { margin-bottom:0 }
-}
-@media (max-width:360px) {
-  .dial-panel .dial-options > div :is(a,button) { padding-inline:11px }
 }
 @keyframes dialFade { from { opacity:0 } }
 @keyframes dialIn { from { transform:scale(.7) rotate(-32deg); opacity:0 } }
@@ -254,6 +241,96 @@ dialog.explorer {
   background:conic-gradient(from -19deg, transparent,var(--key) 19deg,transparent 38deg);
   mask:radial-gradient(closest-side,transparent 93%,black 94%);
 }
-.dial-options > div > * { animation:dialSpread .42s var(--ease-cine) backwards }
-.dial-options > div > :last-child { animation-delay:.05s }
-@keyframes dialSpread { from { transform:translateY(-15px) scale(.72); opacity:0 } }
+.dial-stage {
+  display:grid;
+  width:var(--diameter);
+  aspect-ratio:1;
+  position:relative;
+  place-items:center;
+  container-type:inline-size;
+  animation:dialIn .55s var(--ease-cine);
+  transition:width .38s var(--ease-cine);
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:none;
+}
+.dial .slice span, .dial .dial-core {
+  rotate:calc(-1 * var(--turn));
+  transition:rotate .38s var(--ease-cine);
+}
+.dial .slice span {
+  translate:-50% -50%;
+  transform:none;
+}
+.dial-stage[data-dragging=true] :is(.dial,.slice span,.dial-core) {
+  transition:none;
+  cursor:grabbing;
+}
+.dial-stage[data-dragging=true] .slice { cursor:grabbing }
+.dial .dial-core span { animation:dialRise .22s var(--ease-cine) }
+.dial .dial-core img { pointer-events:none }
+.dial-stage .slice::before {
+  background:linear-gradient(var(--angle), transparent 57%, color-mix(in srgb,var(--paint) 21%, transparent) 72%,color-mix(in srgb,var(--paint) 68%, transparent));
+}
+#dial-actions { position:absolute; inset:0; pointer-events:none }
+.fan-action {
+  --paint:var(--tone);
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  pointer-events:auto;
+  color:var(--ink);
+  background:
+    radial-gradient(closest-side,transparent 96%,var(--paint) 99%,var(--paint)),
+    linear-gradient(var(--fan-angle),transparent 83%,color-mix(in srgb,var(--paint) 25%,transparent)),
+    var(--face);
+  box-shadow: inset 0 0 0 1px var(--rim);
+  animation:fanOut .32s var(--ease-cine) backwards;
+  animation-delay:calc(var(--n) * 28ms);
+  outline:none;
+}
+[data-theme="Pearl"] .fan-action { --paint:color-mix(in srgb,var(--tone),#071938 52%) }
+[data-theme="Midnight"] .fan-action { --paint:#e1eaff }
+.fan-action::before {
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:color-mix(in srgb,var(--paint) 32%,transparent);
+  opacity:0;
+  transition:opacity .15s;
+}
+.fan-action:is(:hover,:focus-visible)::before { opacity:1 }
+.fan-action:focus-visible span { text-decoration:underline; text-underline-offset:3px }
+.fan-action span {
+  display:flex;
+  align-items:center;
+  flex-direction:column;
+  gap: .9cqw;
+  position:absolute;
+  transform:translate(-50%,-50%);
+  font-size:clamp(8.5px,2.4cqw,14px);
+  line-height:1;
+  font-weight:600;
+  white-space:nowrap;
+  letter-spacing:-.03em;
+}
+.fan-action span svg.lucide {
+  width:4.1cqw; height:4.1cqw;
+  color:var(--paint);
+  transition:transform .2s;
+}
+.fan-action:hover svg { transform:scale(1.15) }
+.dial-hint { display:flex; gap:12px; align-items:center; font-size:clamp(11px,3vw,13px); color:#c2cde2 }
+.dial-hint button { display:flex; align-items:center; gap:5px; color:white; min-height:36px; font-weight:600 }
+.dial-hint span { border-left:1px solid #ffffff38; padding-left:12px }
+@keyframes fanOut {
+  from { opacity:0; transform:scale(.78) rotate(-8deg) }
+}
+@media (max-height:740px) {
+  .dial-head { margin-bottom:0 }
+  .dial-panel { gap:7px }
+  dialog.explorer { --diameter: clamp(300px,min(96vw,100dvh - 195px),96vw) }
+}
