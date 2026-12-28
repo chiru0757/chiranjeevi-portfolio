@@ -49,6 +49,9 @@ export function Orbit() {
     const el = scene.current;
     if (!el || !window.matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches) return;
     const move = (e: PointerEvent) => {
+      if(el.getBoundingClientRect().bottom<0)return;
+      el.style.setProperty('--rx', (0.5-e.clientY/window.innerHeight)*7+'deg');
+      el.style.setProperty('--ry', (e.clientX/window.innerWidth-0.5)*10+'deg');
       el.style.setProperty('--dx', (e.clientX / window.innerWidth - 0.5) * 18 + 'px');
       el.style.setProperty('--dy', (e.clientY / window.innerHeight - 0.5) * 14 + 'px');
     };

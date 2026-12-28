@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, Award, Download, Eye, Search, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Award, Download, Eye, Maximize, Minimize, Search, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { achievements, certifications, type Certification } from '../data/portfolio';
 import { SectionHeading } from './fx';
+import Gallery from './Gallery';
 import Overlay from './Overlay';
 
 const issuers = Array.from(new Set(certifications.map((c) => c.issuer)));
@@ -17,6 +18,7 @@ function CertificatePreview({
 }) {
   const [index, setIndex] = useState(initial);
   const [zoom, setZoom] = useState(false);
+  const [full,setFull]=useState(false);
   const [error, setError] = useState(false);
   const c = list[index];
   const step = (by: number) => {
@@ -27,7 +29,7 @@ function CertificatePreview({
   return (
     <Overlay title={c.name + ' preview'} onClose={onClose}>
       <div
-        className="preview"
+        className={full?'preview full-paper':'preview'}
         onKeyDown={(e) => {
           if (e.key === 'ArrowRight') step(1);
           if (e.key === 'ArrowLeft') step(-1);
@@ -79,6 +81,9 @@ function CertificatePreview({
             onClick={() => setZoom(!zoom)}
           >
             {zoom ? <ZoomOut /> : <ZoomIn />}
+          </button>
+          <button className="icon-btn" aria-label={full?'Exit full screen':'Full screen'} onClick={()=>setFull(!full)}>
+            {full?<Minimize/>:<Maximize/>}
           </button>
           <a className="pill primary" href={c.link} download>
             <Download /> PDF
@@ -133,6 +138,7 @@ export default function Achievements() {
             ))}
           </select>
         </div>
+        {list.length>0&&<Gallery key={issuer+':'+query} list={list} open={setSelected}/>}
         <div className="certs">
           {list.map((c, i) => (
             <article key={c.link} className="frost credential">

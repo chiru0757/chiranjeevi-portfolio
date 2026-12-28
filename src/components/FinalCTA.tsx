@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowUpRight, Check, Copy, RotateCcw } from 'lucide-react';
+import { ContactRound, ArrowUp, ArrowUpRight, Check, Copy, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import { profile } from '../data/portfolio';
 import { useSmoothScroll } from '../hooks/smoothScroll';
@@ -40,6 +40,7 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
           {status}
         </p>
         <SocialLinks />
+        <button className="pill frost mt-6" onClick={()=>window.dispatchEvent(new Event('chiru-card'))}><ContactRound/>Save my contact</button>
         <footer>
           <span>
             © {new Date().getFullYear()} {profile.fullName}

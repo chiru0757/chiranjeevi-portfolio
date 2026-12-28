@@ -48,6 +48,7 @@ export default function ProjectCard({ project, onOpen }: { project: Project; onO
           {project.title} <ArrowUpRight />
         </h3>
         <p>{project.logline}</p>
+        <span className="try-demo">Try interactive demo <ArrowUpRight/></span>
       </div>
     </button>
   );

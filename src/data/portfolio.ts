@@ -67,19 +67,19 @@ export const education = [
     place: 'Bengaluru, Karnataka',
     degree: 'Pre-University College (PUC)',
     period: 'Completed',
-    score: '90%',
+    score: '89.72%',
   },
 ];
 
 export const experience = [
   {
-    company: 'Vistar Finance',
+    company: 'Vistaar Financial Services Pvt. Ltd.',
     role: 'IT Intern',
     place: 'Bengaluru, Karnataka',
     period: 'December 2026 – January 2027',
     points: [
-      'Gained practical exposure to IT-related activities and professional workplace practices.',
-      'Developed an understanding of IT operations and technical support workflows.',
+      'Mapped loan approvals and defined requirements for tracking repayments and overdue instalments.',
+      'Reconciled test payments and checked that duplicate payment references were rejected.',
     ],
   },
   {
@@ -125,7 +125,8 @@ export const projects: Project[] = [
     genre: 'Software Development',
     logline:
       'A tool for keeping student records and tracking class attendance.',
-    stack: [],
+    stack: ['JavaScript', 'Chart.js', 'jsPDF'],
+    github: 'https://github.com/chiru0757/attendance-system',
     build: [
       'I built the attendance system around two tasks, keeping student records and tracking attendance for each student.',
     ],
@@ -269,6 +270,10 @@ export const skillCategories: SkillCategory[] = [
     subtitle: 'Programming fundamentals',
     skills: [
       { name: 'Python', mono: 'Py', note: 'Intermediate' },
+      { name: 'JavaScript', mono:'JS' },
+      { name: 'TypeScript', mono:'TS' },
+      { name: 'React', mono:'Re' },
+      { name: 'CSS', mono:'CSS' },
       { name: 'C++', mono: 'C++' },
       { name: 'HTML', mono: '</>' },
       { name: 'SQL', mono: 'SQL', note: 'Basic' },
@@ -279,6 +284,9 @@ export const skillCategories: SkillCategory[] = [
     title: 'Cloud',
     subtitle: 'Currently learning',
     skills: [
+      { name: 'Cloudflare Workers', mono:'CW' },
+      { name: 'Cloudflare D1', mono:'D1' },
+      { name: 'Supabase', mono:'Su' },
       { name: 'AWS', mono: 'Aw', note: 'Learning' },
     ],
   },
@@ -307,7 +315,14 @@ export const skillEvidence: Record<string, string[]> = {
   'Full-Stack Development': ['Pentagon Space internship'],
   'Web Development': ['Blood Donor Website'],
   'Artificial Intelligence': ['Infosys Springboard courses'],
-  Python: ['Attendance Management System'],
+  Python: ['Programming and data analysis'],
+  JavaScript: ['Attendance Management System'],
+  TypeScript: ['Portfolio and discipline management'],
+  React: ['Portfolio and discipline management'],
+  CSS: ['Portfolio styling'],
+  'Cloudflare Workers': ['IntelliFinance'],
+  'Cloudflare D1': ['IntelliFinance'],
+  Supabase: ['Database tools'],
   SQL: ['Database coursework and practice'],
   AWS: ['Currently learning'],
 };

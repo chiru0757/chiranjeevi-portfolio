@@ -6,6 +6,8 @@ import { SmoothScrollProvider, useSmoothScroll } from './hooks/smoothScroll';
 import OpeningSequence from './components/OpeningSequence';
 import ProfileSelector from './components/ProfileSelector';
 import Navbar from './components/Navbar';
+import Desk, { Brief } from './components/Desk';
+import Lighting from './components/Lighting';
 import Hero from './components/Hero';
 
 import Scene from './components/Scene';
@@ -47,7 +49,7 @@ export default function App() {
 function Series() {
   const stored = readStoredProfile();
   const [stage, setStage] = useState<Stage>(() => window.location.hash || window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'home' : 'opening');
-  const [profileId, setProfileId] = useState<ProfileId>(stored ?? 'chiranjeevi');
+  const [profileId, setProfileId] = useState<ProfileId>(location.hash==='#recruiter'?'recruiter':stored ?? 'chiranjeevi');
   const [playing, setPlaying] = useState(false);
   const [project, setProject] = useState<Project | null>(null);
   const [resumeOpen, setResumeOpen] = useState(false);
@@ -114,9 +116,12 @@ function Series() {
       {stage === 'home' && (
         <>
           <Navbar order={order} profileId={profileId} onSwitch={pickProfile} onProject={setProject} onResume={() => setResumeOpen(true)} />
+          <Lighting/>
           <main>
-            <Hero key={`hero-${profileId}`} onPlay={() => setPlaying(true)} onResume={() => setResumeOpen(true)} />
+            {profileId==='recruiter' ? <Brief resume={()=>setResumeOpen(true)} exit={()=>pickProfile('chiranjeevi')}/> :
+            <Hero key={`hero-${profileId}`} onPlay={() => setPlaying(true)} onResume={() => setResumeOpen(true)} />}
 
+            {!playing && <Desk order={order} mode={profileId} switchMode={pickProfile} onResume={()=>setResumeOpen(true)} />}
             {order.map((id) => (
               <Scene key={id} id={id}>
                 {sections[id]}
@@ -146,7 +151,7 @@ function Series() {
         {toast && (
           <motion.div
             role="status"
-            className="glass fixed bottom-6 left-1/2 z-[150] w-[min(92vw,420px)] -translate-x-1/2 rounded-xl px-5 py-3 text-center text-sm text-bone"
+            className="pointer-events-none glass fixed bottom-24 left-1/2 z-[150] w-[min(92vw,420px)] -translate-x-1/2 rounded-xl px-5 py-3 text-center text-sm text-bone"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 30 }}

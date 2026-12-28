@@ -1,6 +1,7 @@
 import { ArrowRight, Check, X } from 'lucide-react';
 import { projects, type Project } from '../data/portfolio';
-import { ProjectVisual } from './ProjectCard';
+
+import Demo from './Demos';
 import Overlay from './Overlay';
 
 export default function ProjectModal({
@@ -19,13 +20,14 @@ export default function ProjectModal({
         <button className="icon-btn close" aria-label="Close project" onClick={onClose}>
           <X />
         </button>
-        <ProjectVisual project={project} />
+
         <div className="work-copy">
           <div className="eyebrow">
             {project.genre} · {project.year}
           </div>
           <h2>{project.title}</h2>
           <p>{project.logline}</p>
+          <Demo attendance={project.id==='attendance-management'}/>
           <h3>My contribution</h3>
           {project.build.map((b) => (
             <p key={b}>{b}</p>

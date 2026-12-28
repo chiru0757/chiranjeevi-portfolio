@@ -1,6 +1,7 @@
 import { ArrowUpRight, Github } from 'lucide-react';
 import { profile, projects, type Project } from '../data/portfolio';
 import { SectionHeading, Tilt } from './fx';
+import GitActivity from './GitActivity';
 import ProjectCard from './ProjectCard';
 
 export default function Originals({ onOpen }: { onOpen: (p: Project) => void }) {
@@ -22,6 +23,7 @@ export default function Originals({ onOpen }: { onOpen: (p: Project) => void }) 
           </Tilt>
         ))}
       </div>
+      <div className="gutter"><GitActivity/></div>
     </>
   );
 }
