@@ -184,14 +184,6 @@ export type Achievement = {
 
 export const achievements: Achievement[] = [
   {
-    id: 'aarohi',
-    title: 'College Fest Organizer',
-    org: 'Aarohi – RNS First Grade College',
-    detail:
-      'Contributed to organizing and managing the college fest on two occasions.',
-    laurel: 'Event Management',
-  },
-  {
     id: 'cdc',
     title: 'Career Development Cell Coordinator',
     org: 'RNS First Grade College',
@@ -243,21 +235,45 @@ export const achievements: Achievement[] = [
 
 
 
-export type Certification = { issuer: string; name: string; link: string };
+export type Certification = { issuer: string; name: string; link?: string; summary?: string };
 
 export const certifications: Certification[] = [
   { issuer: 'Infosys Springboard', name: 'Introduction to OpenAI GPT Models', link: '/chiranjeevi-portfolio/assets/infosys-openai-gpt.pdf' },
   { issuer: 'Infosys Springboard', name: 'AI-first Software Engineering', link: '/chiranjeevi-portfolio/assets/infosys-ai-software-engineering.pdf' },
   { issuer: 'Infosys Springboard', name: 'Prompt Engineering', link: '/chiranjeevi-portfolio/assets/infosys-prompt-engineering.pdf' },
   { issuer: 'Infosys Springboard', name: 'Generative Models for Developers', link: '/chiranjeevi-portfolio/assets/infosys-generative-models.pdf' },
-  { issuer: 'Narayana Group of Schools', name: 'Certificate of Excellence in Academics', link: '/chiranjeevi-portfolio/assets/narayana-academic-excellence-2020.pdf' },
-  { issuer: 'Narayana Group of Schools', name: '100% Attendance Certificate', link: '/chiranjeevi-portfolio/assets/narayana-perfect-attendance-2020.pdf' },
-  { issuer: 'Zerodha Varsity', name: 'Varsity Quiz Bangalore Edition 2026 – Regional Round Participation', link: '/chiranjeevi-portfolio/assets/zerodha-varsity-quiz-participation-2026.pdf' },
-  { issuer: 'ATOM', name: 'Cloud Computing – 30 Hour Certificate Course', link: '/chiranjeevi-portfolio/assets/atom-cloud-computing-completion-2026.pdf' },
-  { issuer: 'T. John College', name: 'Fusion 2K24 – Treasure Hunt First Position', link: '/chiranjeevi-portfolio/assets/fusion-2k24-treasure-hunt-first-place.pdf' },
-  { issuer: 'RNS First Grade College', name: 'Aarohi 2K26 – Certificate of Appreciation', link: '/chiranjeevi-portfolio/assets/aarohi-2k26-certificate-of-appreciation.pdf' },
-  { issuer: 'BGS B-School', name: 'AURA 2K26 – Treasure Hunt Second Position', link: '/chiranjeevi-portfolio/assets/aura-2k26-treasure-hunt-second-place.pdf' },
-  { issuer: 'Lions Blood Centre', name: 'Voluntary Blood Donation Certificate', link: '/chiranjeevi-portfolio/assets/lions-blood-centre-voluntary-donation-redacted.pdf' },
+  { issuer: 'ATOM', name: 'Cloud Computing · 30-hour course', summary: 'Completed 30 hours of cloud computing training with ATOM at RNS First Grade College in April 2026.' },
+];
+
+export const recognitions: (Certification & { distinction: string; detail: string })[] = [
+  {
+    issuer: 'RNS First Grade College',
+    name: 'Aarohi 2K26',
+    distinction: 'Appreciation',
+    detail: 'Helped organise two editions of the college fest and received a certificate of appreciation for my contribution in 2026.',
+    link: '/chiranjeevi-portfolio/assets/aarohi-2k26-certificate-of-appreciation.pdf',
+  },
+  {
+    issuer: 'T. John College',
+    name: 'Fusion 2K24 · Treasure Hunt',
+    distinction: 'First place',
+    detail: 'Won the intercollegiate treasure hunt at Fusion 2K24.',
+    link: '/chiranjeevi-portfolio/assets/fusion-2k24-treasure-hunt-first-place.pdf',
+  },
+  {
+    issuer: 'BGS B-School',
+    name: 'AURA 2K26 · Treasure Hunt',
+    distinction: 'Second place',
+    detail: 'Represented RNS First Grade College in the intercollegiate treasure hunt.',
+    link: '/chiranjeevi-portfolio/assets/aura-2k26-treasure-hunt-second-place.pdf',
+  },
+  {
+    issuer: 'Zerodha Varsity',
+    name: 'Varsity Quiz · Bangalore 2026',
+    distinction: 'Participation',
+    detail: 'Participated in the regional round of the Zerodha Varsity Quiz.',
+    link: '/chiranjeevi-portfolio/assets/zerodha-varsity-quiz-participation-2026.pdf',
+  },
 ];
 
 export type Skill = { name: string; mono: string; note?: string };
@@ -639,6 +655,6 @@ export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: s
   originals: { nav: 'Projects', card: 'My Projects', meta: `${projects.length} Projects • 2026`, palette: crimson },
   picks: { nav: 'Highlights', card: 'My Highlights', meta: 'Selected achievements and skills', palette: jade },
   skills: { nav: 'Skills', card: 'My Skills', meta: `${skillCategories.length} Categories`, palette: ocean },
-  moments: { nav: 'Certificates', card: 'My Achievements', meta: `${achievements.length} Achievements`, palette: crimson },
+  moments: { nav: 'Certificates', card: 'Certificates & achievements', meta: `${certifications.length} Certificates · ${recognitions.length} Achievements`, palette: crimson },
   story: { nav: 'Resume', card: 'My Resume', meta: 'Education • Skills • Projects', palette: violet },
 };

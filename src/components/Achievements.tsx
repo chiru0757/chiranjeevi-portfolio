@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, Award, Download, Eye, Maximize, Minimize, Search, X, ZoomIn, ZoomOut } from 'lucide-react';
-import { achievements, certifications, type Certification } from '../data/portfolio';
+import { ArrowLeft, ArrowRight, Award, Download, Eye, Maximize, Minimize, Search, Trophy, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { achievements, certifications, recognitions, type Certification } from '../data/portfolio';
 import { SectionHeading } from './fx';
 import Gallery from './Gallery';
+import { useSmoothScroll } from '../hooks/smoothScroll';
 import Overlay from './Overlay';
 
 const issuers = Array.from(new Set(certifications.map((c) => c.issuer)));
@@ -44,8 +45,14 @@ function CertificatePreview({
             <X />
           </button>
         </header>
-        <div key={c.link} className={'paper' + (zoom ? ' enlarged' : '')}>
-          {error ? (
+        <div key={c.name} className={'paper' + (zoom ? ' enlarged' : '')}>
+          {!c.link ? (
+            <div className="course-summary">
+              <span>Course overview</span>
+              <strong>{c.issuer}</strong>
+              <p>{c.summary}</p>
+            </div>
+          ) : error ? (
             <p>Preview unavailable. You can still download the original PDF.</p>
           ) : (
             <img
@@ -75,29 +82,43 @@ function CertificatePreview({
           >
             <ArrowRight />
           </button>
-          <button
+          {c.link && <button
             className="icon-btn ml-auto"
             aria-label={zoom ? 'Zoom out' : 'Zoom in'}
             onClick={() => setZoom(!zoom)}
           >
             {zoom ? <ZoomOut /> : <ZoomIn />}
-          </button>
-          <button className="icon-btn" aria-label={full?'Exit full screen':'Full screen'} onClick={()=>setFull(!full)}>
+          </button>}
+          <button className={c.link ? "icon-btn" : "icon-btn ml-auto"} aria-label={full?'Exit full screen':'Full screen'} onClick={()=>setFull(!full)}>
             {full?<Minimize/>:<Maximize/>}
           </button>
-          <a className="pill primary" href={c.link} download>
+          {c.link && <a className="pill primary" href={c.link} download>
             <Download /> PDF
-          </a>
+          </a>}
         </footer>
       </div>
     </Overlay>
   );
 }
 
+function DocumentActions({ item, open }: { item: Certification; open: () => void }) {
+  return (
+    <div className="cert-actions">
+      <button type="button" onClick={open} aria-label={(item.link ? 'Preview ' : 'Course details for ') + item.name}>
+        <Eye /> {item.link ? 'Preview' : 'Course details'}
+      </button>
+      {item.link && <a download href={item.link} aria-label={'Download ' + item.name}>
+        <Download /> PDF
+      </a>}
+    </div>
+  );
+}
+
 export default function Achievements() {
+  const { scrollTo } = useSmoothScroll();
   const [issuer, setIssuer] = useState('');
   const [query, setQuery] = useState('');
-  const [selected, setSelected] = useState<number | null>(null);
+  const [selected, setSelected] = useState<{ items: Certification[]; index: number } | null>(null);
   const list = certifications.filter(
     (c) =>
       (!issuer || issuer === c.issuer) &&
@@ -106,12 +127,12 @@ export default function Achievements() {
   return (
     <>
       <SectionHeading
-        kicker="Learning & recognition"
+        kicker="Technical training"
         title="Certificates"
         aside={
-          <span aria-live="polite" className="text-mist">
-            {list.length} of {certifications.length} certificates
-          </span>
+          <button type="button" className="pill frost" onClick={() => scrollTo('#activities')}>
+            <Trophy /> Achievements
+          </button>
         }
       />
       <div className="gutter">
@@ -138,23 +159,19 @@ export default function Achievements() {
             ))}
           </select>
         </div>
-        {list.length>0&&<Gallery key={issuer+':'+query} list={list} open={setSelected}/>}
+        <p className="result-count" role="status">{list.length} of {certifications.length} technical certificates</p>
+        {list.length > 0 && (
+          <Gallery key={issuer + ':' + query} list={list} open={(index) => setSelected({ items: list, index })} />
+        )}
         <div className="certs">
           {list.map((c, i) => (
-            <article key={c.link} className="frost credential">
+            <article key={c.name} className="frost credential">
               <div className="eyebrow">
                 <Award />
                 {c.issuer}
               </div>
               <h3>{c.name}</h3>
-              <div className="cert-actions">
-                <button onClick={() => setSelected(i)}>
-                  <Eye /> Preview
-                </button>
-                <a download href={c.link} aria-label={'Download ' + c.name}>
-                  <Download /> PDF
-                </a>
-              </div>
+              <DocumentActions item={c} open={() => setSelected({ items: list, index: i })} />
             </article>
           ))}
         </div>
@@ -173,9 +190,23 @@ export default function Achievements() {
           </div>
         )}
         {selected !== null && (
-          <CertificatePreview list={list} initial={selected} onClose={() => setSelected(null)} />
+          <CertificatePreview list={selected.items} initial={selected.index} onClose={() => setSelected(null)} />
         )}
-        <h3 id="activities" className="subhead">Achievements & activities</h3>
+        <section id="activities" aria-labelledby="recognition-title">
+          <h3 id="recognition-title" className="subhead">Leadership &amp; achievements</h3>
+          <div className="recognition-grid">
+            {recognitions.map((item, index) => (
+              <article key={item.name} className="frost credential">
+                <div className="eyebrow"><Trophy /> {item.distinction}</div>
+                <h4>{item.name}</h4>
+                <p className="recognition-issuer">{item.issuer}</p>
+                <p className="recognition-description">{item.detail}</p>
+                <DocumentActions item={item} open={() => setSelected({ items: recognitions, index })} />
+              </article>
+            ))}
+          </div>
+        </section>
+        <h3 className="subhead" id="campus">Campus roles &amp; volunteering</h3>
         <div className="activities frost">
           {achievements.map((a) => (
             <details key={a.id}>

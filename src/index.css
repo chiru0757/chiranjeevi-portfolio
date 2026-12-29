@@ -1422,3 +1422,57 @@ svg.lucide {
     margin-top: 19px;
   }
 }
+
+/* Separate course credentials from college awards and participation. */
+.result-count { color: var(--muted); font-size: 14px; }
+.recognition-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 16px;
+}
+.recognition-grid h4 {
+  margin: 18px 0 6px;
+  font: 680 clamp(20px,2vw,25px)/1.25 var(--font-display);
+  letter-spacing: -.035em;
+}
+.recognition-issuer { font-size: 14px; color: var(--blue); }
+.recognition-description {
+  color: var(--muted);
+  line-height: 1.65;
+  margin: 14px 0 22px;
+  font-size: 15px;
+}
+@media (min-width:951px) {
+  .certs:has(> :nth-child(5):last-child) {grid-template-columns:repeat(6,minmax(0,1fr))}
+  .certs:has(> :nth-child(5):last-child) > article {grid-column:span 2}
+  .certs:has(> :nth-child(5):last-child) > article:nth-last-child(-n+2) {grid-column:span 3}
+}
+@media(max-width:740px) {
+  .recognition-grid {grid-template-columns:minmax(0,1fr)}
+  .recognition-grid .credential {padding:20px}
+}
+
+.course-summary {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 18px;
+  color: var(--paper);
+  text-align: center;
+  background: radial-gradient(ellipse at 85% 0%,var(--pool),transparent 68%), var(--panel);
+  border-radius: 15px;
+  border: var(--line);
+}
+.course-summary > span:first-child {
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  font-size: 10px;
+  color: var(--blue);
+}
+.course-summary strong {font: 730 clamp(28px,4vw,52px)/1.1 var(--font-display)}
+.course-summary p {max-width: 40ch;line-height: 1.65;color:var(--muted)}
+.coverflow .course-summary {font-size:clamp(12px,1.4vw,18px);padding:10px 12px 30px}

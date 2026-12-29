@@ -22,10 +22,11 @@ export default function Gallery({list,open}:{list:Certification[];open:(i:number
       {(n===1?[0]:n===2?[0,1]:[-1,0,1]).map(delta=>{
         const i=(index+delta+n)%n;
         const c=list[i];
-        return <button key={c.link} data-pos={delta} tabIndex={delta===0?0:-1}
-          aria-label={delta?'Show '+c.name:'Preview '+c.name}
+        return <button key={c.name} data-pos={delta} tabIndex={delta===0?0:-1}
+          aria-label={delta?'Show '+c.name:(c.link?'Preview ':'Course details for ')+c.name}
           onClick={e=>{if(e.detail&&swipe.current)return; if(delta)step(delta);else open(i)}}>
-          <img loading="lazy" draggable={false} alt={c.name} src={c.link.replace('/assets/', '/previews/').replace(/\.pdf$/i,'.webp')}/>
+          {c.link ? <img loading="lazy" draggable={false} alt={c.name} src={c.link.replace('/assets/', '/previews/').replace(/\.pdf$/i,'.webp')}/> :
+            <span className="course-summary"><span>Course overview</span><strong>{c.issuer}</strong><span>{c.name}</span></span>}
           {!delta&&<Expand/>}
         </button>;
       })}

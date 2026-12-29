@@ -176,7 +176,7 @@ export default function ExploreMenu({ order, profileId, onGo, onClose, onSwitch,
       };
     }),
     skills: [work, jump('moments','Certificates',Award,'#ff8fc5')],
-    moments: [jump('activities','Activities',Trophy,'#66eddb'), highlights],
+    moments: [jump('activities','Awards',Trophy,'#66eddb'), highlights],
     story: [
       {label:'Preview', Icon:Eye, color:'#6ee7ce', run:() => finish(onResume)},
       {label:'Download', Icon:Download, color:'#8cc6ff', href:profile.resumePdf, download:'Chiranjeevi_Resume.pdf'},
