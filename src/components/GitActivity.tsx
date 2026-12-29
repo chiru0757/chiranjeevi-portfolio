@@ -2,12 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, GitBranch, Github, RefreshCw } from 'lucide-react';
 import { profile } from '../data/portfolio';
 
-type Repo = { name:string; language:string|null; pushed_at:string; private:boolean };
+type Repo = { name:string; language:string|null; private:boolean };
 type Event = {type:string;repo:{name:string};created_at:string};
 type Update = {repos:Repo[]; events:Event[]};
 const root='https://api.github.com/users/chiru0757/';
 const local=['chiranjeevi-portfolio','discipline','IntelliFinance-'];
-const date=(iso:string)=>new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 const activity:Record<string,string>={PushEvent:'Pushed to',CreateEvent:'Created in',PullRequestEvent:'Pull request in',IssuesEvent:'Issue in',ReleaseEvent:'Release in'};
 const valid=(name:string)=>/^[a-z0-9_.-]+$/i.test(name);
 
@@ -51,10 +50,10 @@ export default function GitActivity(){
     <div className="repo-row">{names.map((name,i)=>
       <a key={name} href={profile.links.github+'/'+name} target="_blank" rel="noreferrer">
         <GitBranch/><b>{name}</b><ArrowUpRight/>
-        <small>{data?(data.repos[i].language||'Repository')+' · '+date(data.repos[i].pushed_at):'Open repository'}</small>
+        <small>{data?(data.repos[i].language||'Repository'):'Open repository'}</small>
       </a>)}</div>
     {data?.events.map((e,i)=><a key={i} className="recent" href={'https://github.com/'+e.repo.name} target="_blank" rel="noreferrer">
-      <span>{activity[e.type]} <strong>{e.repo.name.split('/')[1]}</strong></span><time>{date(e.created_at)}</time>
+      <span>{activity[e.type]} <strong>{e.repo.name.split('/')[1]}</strong></span><ArrowUpRight aria-hidden/>
     </a>)}
   </section>;
 }

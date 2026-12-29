@@ -107,7 +107,6 @@ export type Metric = { value: string; label: string };
 export type Project = {
   id: string;
   title: string;
-  year: string;
   genre: string;
   logline: string;
   stack: string[];
@@ -125,7 +124,6 @@ export const projects: Project[] = [
   {
     id: 'attendance-management',
     title: 'Attendance Management System',
-    year: '2026',
     genre: 'Software Development',
     logline:
       'A tool for keeping student records and tracking class attendance.',
@@ -150,7 +148,6 @@ export const projects: Project[] = [
   {
     id: 'blood-donor-website',
     title: 'Blood Donor Website',
-    year: '2026',
     genre: 'Web Development',
     logline:
       'A website that brings blood donation information and donor contacts together.',
@@ -657,7 +654,7 @@ export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: s
   about: { nav: 'About', card: 'About Me', meta: 'Introduction • Internships', palette: violet },
   education: { nav: 'Education', card: 'Education', meta: 'BCA • PUC', palette: jade },
   journey: { nav: 'Journey', card: 'My Journey', meta: `${seasons.length} Seasons • ${seasons.reduce((n, s) => n + s.episodes.length, 0)} Episodes`, palette: amber },
-  originals: { nav: 'Projects', card: 'My Projects', meta: `${projects.length} Projects • 2026`, palette: crimson },
+  originals: { nav: 'Projects', card: 'My Projects', meta: `${projects.length} Projects`, palette: crimson },
   picks: { nav: 'Highlights', card: 'My Highlights', meta: 'Selected achievements and skills', palette: jade },
   skills: { nav: 'Skills', card: 'My Skills', meta: `${skillCategories.length} Categories`, palette: ocean },
   moments: { nav: 'Certificates', card: 'Certificates & achievements', meta: `${certifications.length} Certificates · ${recognitions.length} Achievements`, palette: crimson },

@@ -23,7 +23,7 @@ export default function ProjectModal({
 
         <div className="work-copy">
           <div className="eyebrow">
-            {project.genre} · {project.year}
+            {project.genre}
           </div>
           <h2>{project.title}</h2>
           <p>{project.logline}</p>
