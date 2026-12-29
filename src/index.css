@@ -159,6 +159,7 @@ svg.lucide {
   border-bottom: 1px solid #ffffff0f;
 }
 .mast-row,
+.mast-brand,
 .nav-actions,
 .wordmark,
 .main-nav,
@@ -175,6 +176,28 @@ svg.lucide {
   position: relative;
   justify-content: space-between;
   height: 92px;
+}
+.mast-brand {
+  gap: 12px;
+}
+.mast .section-back {
+  color: var(--accent);
+  font-size: 18px;
+}
+.mast .section-back:hover {
+  border-color: var(--accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .section-back svg {
+    transition: transform .2s ease;
+  }
+  .section-back:hover svg {
+    transform: translateX(-2px);
+  }
+}
+@media (max-width: 435px), (min-width: 941px) and (max-width: 1030px) {
+  .mast-brand { gap: 8px }
+  .section-back + .wordmark span { display: none }
 }
 .wordmark {
   font: 800 21px var(--font-display);
