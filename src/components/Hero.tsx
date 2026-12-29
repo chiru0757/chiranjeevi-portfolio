@@ -137,6 +137,7 @@ export default function Hero({ onPlay, onResume }: { onPlay: () => void; onResum
             </h1>
             <h2>{profile.role}</h2>
             <p><em>{profile.headline}</em></p>
+            <p className="mt-3">I'm a final-year BCA student from Bengaluru, driven by curiosity, creativity, and a passion for exploring technology and solving real-world problems.</p>
             <div className="actions">
               <button className="pill primary" onClick={() => scrollTo('#originals')}>
                 View projects <ArrowDown />
