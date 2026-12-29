@@ -1,4 +1,4 @@
-# K. Chiranjeevi | Portfolio
+# The Chiranjeevi Series
 
 [View the live portfolio](https://chiru0757.github.io/chiranjeevi-portfolio/)
 
@@ -6,7 +6,7 @@ I'm K. Chiranjeevi, a BCA student in Bengaluru exploring AI, data and software d
 
 ## Design credit
 
-Based on The Series by Sushmita Dasari
+Based on [The Series](https://github.com/Sushmitadasari/Portfolio_series).
 
 ## Run locally
 
