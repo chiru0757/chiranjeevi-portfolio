@@ -12,6 +12,7 @@ import Hero from './components/Hero';
 
 import Scene from './components/Scene';
 import About from './components/About';
+import Education from './components/Education';
 import Seasons from './components/Seasons';
 import Originals from './components/Originals';
 import TopPicks from './components/TopPicks';
@@ -64,6 +65,14 @@ function Series() {
     return unlock;
   }, [stage, lock, unlock]);
 
+  // Section anchors may resolve before React mounts the portfolio.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!document.getElementById(id)?.classList.contains('scene')) return;
+    const frame = requestAnimationFrame(() => scrollTo('#' + id, { immediate: true }));
+    return () => cancelAnimationFrame(frame);
+  }, [scrollTo]);
+
   const pickProfile = useCallback(
     (id: ProfileId) => {
       setProfileId(id);
@@ -96,6 +105,7 @@ function Series() {
 
   const sections: Record<SectionId, ReactNode> = {
     about: <About />,
+    education: <Education />,
     journey: <Seasons />,
     originals: <Originals onOpen={setProject} />,
     picks: <TopPicks />,

@@ -78,7 +78,7 @@ export default function Navbar({
         <nav className="frost main-nav" aria-label="Main">
           {nav('top', 'Home')}
           {order
-            .filter((id) => ['about', 'originals', 'skills', 'moments'].includes(id))
+            .filter((id) => ['about', 'education', 'originals', 'skills', 'moments'].includes(id))
             .map((id) => nav(id, sectionMeta[id].nav))}
         </nav>
         <div className="nav-actions">

@@ -2,12 +2,14 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { profile, education, certifications, experience, projects, skillCategories } from '../data/portfolio';
 
+const pu = education[1];
+const puAnswer = `I completed my PUC in ${pu.stream} at ${pu.school} with ${pu.score}.`;
 // Local retrieval. Learn an inverse document frequency for each term across the portfolio.
 const topics = [
   ['about','who name about yourself summary bio background hello hi introduction introduce',profile.intro],
   ['education','degree studying study college school bca marks cgpa gpa score university graduate graduation education',
-    'I’m a BCA student at '+education[0].school+' in Bengaluru, with a CGPA of 7.92. I expect to graduate in 2027.'],
-  ['education','puc preuniversity','I completed my PUC at '+education[1].school+' with '+education[1].score+'.'],
+    'I’m a BCA student at '+education[0].school+' in Bengaluru, with a CGPA of 7.92. I expect to graduate in 2027. '+puAnswer],
+  ['education','pu puc preuniversity pcmcs pcmc percentage stream 12th',puAnswer],
   ['skills','tech stack code skills technologies sql c++ html css cloudflare supabase aws programming tools languages frameworks react typescript javascript python databases know',
     'I work with Python, JavaScript, TypeScript and React. My toolkit also includes '+skillCategories[0].skills.filter(s=>!['React','Python','TypeScript','JavaScript'].includes(s.name)).map(s=>s.name).join(', ')+'. I’ve used IndexedDB and Cloudflare D1 for storage.'],
   ['experience','intern internship employer experience job training pentagon vistaar vistar finance work company professional worked',
@@ -37,7 +39,7 @@ const weights=new Map(docs.flat().map(w=>[w,Math.log(1+docs.length/docs.filter(d
 function respond(q:string) {
   const query=terms(q);
   if(query.length>1 && query.includes('where')) query.splice(query.indexOf('where'),1);
-  if(query.includes('puc')) return topics.find(t=>t[1].includes('puc'))!;
+  if (/\b(pu|puc|pcmcs?|12th|pre[ -]?university)\b/i.test(q)) return topics.find(t=>t[2]===puAnswer)!;
   const scores=docs.map(d=>query.reduce((n,w)=>n+(d.includes(w)?(weights.get(w)||0):0),0));
   const best=Math.max(...scores);
   if (!best) return ['about','', 'I can answer questions about Chiranjeevi’s portfolio. Try asking about internships, skills, projects or certificates.'];

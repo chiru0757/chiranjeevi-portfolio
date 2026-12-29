@@ -59,6 +59,7 @@ export const education = [
   {
     school: 'RNS First Grade College',
     place: 'Bengaluru, Karnataka',
+    program: 'BCA',
     degree: 'Bachelor of Computer Applications (BCA)',
     period: 'Pursuing',
     score: 'CGPA 7.92',
@@ -66,9 +67,11 @@ export const education = [
   {
     school: 'RNS Pre-University College',
     place: 'Bengaluru, Karnataka',
-    degree: 'Pre-University College (PUC)',
+    program: 'PUC',
+    stream: 'PCMCS',
+    degree: 'Physics, Chemistry, Mathematics and Computer Science',
     period: 'Completed',
-    score: '89.72%',
+    score: '90%',
   },
 ];
 
@@ -561,9 +564,10 @@ export const introSlides: IntroSlide[] = [
     lines: [
       'Bachelor of Computer Applications',
       'RNS First Grade College',
-      'Academic CGPA: 7.92',
+      education[0].score,
+      `${education[1].school} · ${education[1].stream} · ${education[1].score}`,
     ],
-    chips: ['BCA', '7.92 CGPA'],
+    chips: ['BCA', 'PUC'],
   },
   {
     kicker: 'Technical Skills',
@@ -610,7 +614,7 @@ export const introSlides: IntroSlide[] = [
 ];
 
 export type ProfileId = 'chiranjeevi' | 'recruiter' | 'developer' | 'creative';
-export type SectionId = 'about' | 'journey' | 'originals' | 'picks' | 'skills' | 'moments' | 'story';
+export type SectionId = 'about' | 'education' | 'journey' | 'originals' | 'picks' | 'skills' | 'moments' | 'story';
 
 export const viewerProfiles: {
   id: ProfileId;
@@ -624,33 +628,34 @@ export const viewerProfiles: {
     name: 'Explore All',
     blurb: 'Explore my complete portfolio',
     color: '#e5132b',
-    order: ['about', 'originals', 'skills', 'moments', 'journey', 'picks', 'story'],
+    order: ['about', 'education', 'originals', 'skills', 'moments', 'journey', 'picks', 'story'],
   },
   {
     id: 'recruiter',
     name: 'Recruiter',
     blurb: 'Education, projects and achievements',
     color: '#4cc9ff',
-    order: ['story', 'moments', 'skills', 'originals', 'about', 'journey', 'picks'],
+    order: ['story', 'education', 'moments', 'skills', 'originals', 'about', 'journey', 'picks'],
   },
   {
     id: 'developer',
     name: 'Developer',
     blurb: 'Technical skills and projects',
     color: '#46e3a8',
-    order: ['originals', 'skills', 'journey', 'moments', 'about', 'picks', 'story'],
+    order: ['originals', 'skills', 'journey', 'moments', 'about', 'education', 'picks', 'story'],
   },
   {
     id: 'creative',
     name: 'Explorer',
     blurb: 'My journey, leadership and highlights',
     color: '#ffb547',
-    order: ['journey', 'picks', 'originals', 'moments', 'about', 'skills', 'story'],
+    order: ['journey', 'picks', 'originals', 'moments', 'about', 'education', 'skills', 'story'],
   },
 ];
 
 export const sectionMeta: Record<SectionId, { nav: string; card: string; meta: string; palette: Palette }> = {
-  about: { nav: 'About', card: 'About Me', meta: 'Introduction • Education', palette: violet },
+  about: { nav: 'About', card: 'About Me', meta: 'Introduction • Internships', palette: violet },
+  education: { nav: 'Education', card: 'Education', meta: 'BCA • PUC', palette: jade },
   journey: { nav: 'Journey', card: 'My Journey', meta: `${seasons.length} Seasons • ${seasons.reduce((n, s) => n + s.episodes.length, 0)} Episodes`, palette: amber },
   originals: { nav: 'Projects', card: 'My Projects', meta: `${projects.length} Projects • 2026`, palette: crimson },
   picks: { nav: 'Highlights', card: 'My Highlights', meta: 'Selected achievements and skills', palette: jade },

@@ -17,7 +17,7 @@ import { Particles } from './fx';
 import { useSmoothScroll } from '../hooks/smoothScroll';
 
 const stats = [
-  { Icon: GraduationCap, value: education[0].score.replace('CGPA ', ''), label: 'BCA CGPA', id: 'about' },
+  { Icon: GraduationCap, value: education[0].score.replace('CGPA ', ''), label: 'BCA CGPA', id: 'education' },
   { Icon: FolderCode, value: projects.length, label: 'Projects', id: 'originals' },
   { Icon: Award, value: certifications.length, label: 'Certificates', id: 'moments' },
   { Icon: BriefcaseBusiness, value: experience.length, label: 'Internships', id: 'experience' },
