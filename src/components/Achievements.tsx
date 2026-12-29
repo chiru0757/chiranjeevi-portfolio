@@ -165,7 +165,7 @@ export default function Achievements() {
         )}
         <div className="certs">
           {list.map((c, i) => (
-            <article key={c.name} className="frost credential">
+            <article key={c.name} className="credential">
               <div className="eyebrow">
                 <Award />
                 {c.issuer}

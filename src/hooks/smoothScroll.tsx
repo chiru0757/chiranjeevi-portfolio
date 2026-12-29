@@ -38,7 +38,12 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     if (el === null) return;
     const top = (typeof el === 'number' ? el : el.getBoundingClientRect().top + window.scrollY) + offset;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(top, { immediate: opts.immediate, duration: 0.82 });
+      const distance = Math.abs(top - window.scrollY);
+      lenisRef.current.scrollTo(top, {
+        immediate: opts.immediate,
+        duration: Math.min(1.12, 0.48 + distance / 5500),
+        easing: (t) => t * t * (3 - 2 * t),
+      });
     } else {
       window.scrollTo({ top, behavior: 'instant' });
     }

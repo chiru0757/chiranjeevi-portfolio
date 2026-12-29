@@ -658,19 +658,12 @@ svg.lucide {
   position: relative;
   padding: clamp(40px, 5vw, 82px) 0;
 }
-.scene:nth-child(even) {
-  background: radial-gradient(ellipse at 10% 48%, #19387038, transparent 57%);
-}
-.scene:nth-child(odd) {
-  background: radial-gradient(ellipse at 96% 68%, #342b7736, transparent 56%);
-}
 .section-title,
 .cert-actions,
 .preview header,
 .preview footer,
 #contact footer,
-.contact-link,
-.work h3 {
+.contact-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -711,7 +704,6 @@ svg.lucide {
 .pairs,
 .about-grid,
 .about-side,
-.certs,
 .timeline,
 .skill-grid {
   display: grid;
@@ -734,7 +726,6 @@ svg.lucide {
   padding: clamp(23px, 2.3vw, 36px);
 }
 .bio,
-.work,
 .credential,
 .job,
 .about-side article,
@@ -743,8 +734,7 @@ svg.lucide {
   position: relative;
 }
 .bio:before,
-.credential:before,
-.highlights article:before {
+.recognition-grid .credential:before {
   content: '';
   position: absolute;
   inset: 0;
@@ -753,7 +743,6 @@ svg.lucide {
 }
 .bio h3,
 .job h3,
-.work h3,
 .timeline h3,
 .highlights h3 {
   font: 680 clamp(23px, 2vw, 31px)/1.2 var(--font-display);
@@ -764,7 +753,6 @@ svg.lucide {
 .job p,
 .job li,
 .about-side p,
-.work p,
 .activities p,
 .work-copy p,
 .timeline p,
@@ -821,106 +809,69 @@ svg.lucide {
 .job li {
   font-size: 14px;
 }
-.work {
-  height: 100%;
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
+.showcase {
+  display: grid;
+  gap: clamp(38px, 5vw, 80px);
+  margin-bottom: clamp(35px, 4.5vw, 72px);
 }
-.work:hover,
+.work {
+  display:grid;
+  grid-template-columns: minmax(0,1.27fr) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(24px, 4.5vw, 82px);
+  text-align:left;
+  width:100%;
+  border-radius:24px;
+}
+.showcase > :nth-child(even) .work {grid-template-columns:minmax(0,1fr) minmax(0,1.27fr)}
+.showcase > :nth-child(even) .project-art {order:2}
+.work .work-copy {display:block;padding:0}
+.work-copy strong {
+  display:block;
+  font: 710 clamp(28px, 3vw, 46px)/1.12 var(--font-display);
+  letter-spacing:-.044em;
+  margin:16px 0;
+  text-wrap:balance;
+}
+.work-summary {color:var(--muted);display:block;max-width:41ch;line-height:1.65}
+.project-art {
+  width:100%;
+  aspect-ratio: 16/9;
+  border-radius:clamp(16px, 2vw, 26px);
+  box-shadow:inset 0 0 0 1px #d0eeff2b, 0 18px 48px -22px #0008;
+  overflow:hidden;
+}
+.project-art.blue {
+  background:radial-gradient(ellipse at 42% 36%,#427cff,#183894 38%,#0a1947 73%,#060e27);
+}
+.project-art.red {
+  background:radial-gradient(ellipse at 50% 42%,#e24364,#741737 36%,#3a0e27 62%,#1a091b);
+}
+.work .try-demo {
+  width:fit-content;
+  min-height:44px;
+  padding:10px 18px;
+  border:var(--line);
+  border-radius:99px;
+  background:var(--flare);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .art-subject, .try-demo svg {transition:transform .6s var(--ease-cine);transform-origin:center}
+  .work:is(:hover,:focus-visible) .art-subject {transform:translateY(-6px) scale(1.04)}
+  .work:is(:hover,:focus-visible) .try-demo svg {transform:translateX(4px)}
+  .work:is(:hover,:focus-visible) .signal-trace {animation:trace-pulse 1.6s ease-in-out infinite}
+  @keyframes trace-pulse {to {stroke-dashoffset:-880}}
+}
+@media (max-width: 760px) {
+  .showcase .work, .showcase > :nth-child(even) .work {grid-template-columns:1fr;gap:20px}
+  .showcase > :nth-child(even) .project-art {order:0}
+  .work-copy strong {margin:10px 0}
+  .work-summary {font-size:15px}
+}
 .skill:hover,
 .credential:hover {
   border-color: #a6c5ff66;
   background-color: #19223c;
-}
-.work h3 svg {
-  color: var(--blue);
-  width: 24px;
-}
-.art {
-  isolation: isolate;
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  aspect-ratio: 2;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(ellipse at 30% 15%, #6097ff, #344699 55%, #111935);
-}
-.art:before {
-  content: '';
-  position: absolute;
-  inset: -80%;
-  background: repeating-radial-gradient(circle at center, #ffffff24 0 1px, transparent 1.5px 28px);
-  transform: rotate(-22deg) scaleY(0.55);
-  z-index: -1;
-}
-.calendar {
-  width: 48%;
-  border: 1px solid #bccfff69;
-  background: linear-gradient(150deg, #263e72, #121f47e8);
-  border-radius: 1em;
-  padding: 4%;
-  transform: rotate(-9deg);
-  box-shadow:
-    0 12px 30px #0005,
-    12px 14px 0 #aec9ff3d;
-  transition: transform 0.6s;
-}
-.calendar strong {
-  display: flex;
-  gap: 0.6em;
-  align-items: center;
-  margin-bottom: 6%;
-  font-size: clamp(12px, 1.2vw, 18px);
-}
-.calendar > div {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 5px;
-}
-.calendar span {
-  border-radius: 5px;
-  font-size: clamp(8px, 0.8vw, 13px);
-  background: #8ddfff26;
-  color: #a8edff;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 1;
-}
-.calendar .absent {
-  background: #0001;
-  color: #9dabcf;
-}
-.art.donor {
-  background: radial-gradient(ellipse at 70% 20%, #e64e75, #913061 54%, #371535);
-}
-.blood {
-  position: relative;
-  width: 36%;
-  aspect-ratio: 1;
-  filter: drop-shadow(0 14px 16px #43021dcc);
-  transition: transform 0.6s;
-}
-.blood svg.lucide {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  stroke-width: 0.32;
-  color: #ffc5d9;
-}
-.blood svg.lucide + svg {
-  width: 36%;
-  height: 36%;
-  left: 32%;
-  top: 40%;
-  stroke-width: 1.4;
-  color: white;
-}
-.work:hover .calendar,
-.work:hover .blood {
-  transform: scale(1.06);
 }
 .icon-btn {
   border-radius: 50%;
@@ -1058,9 +1009,31 @@ svg.lucide {
 .filters option {
   background: #0d1526;
 }
-.certs {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+.certs:not(:empty) {
+  border-block:var(--line);
+}
+.certs .credential {
+  display:grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items:center;
+  gap:6px 24px;
+  padding:19px 6px;
+}
+.certs .credential + .credential {border-top:var(--line)}
+.certs .credential:before {display:none}
+.certs .credential:hover {background:var(--flare)}
+.certs .credential h3 {margin:0;font-size:clamp(16px, 1.45vw, 20px)}
+.certs .cert-actions {
+  grid-column:2;
+  grid-row:1/3;
+  gap:24px;
+  border:none;
+  margin:0;
+  padding:0;
+}
+@media(max-width:640px) {
+  .certs .credential {grid-template-columns:1fr;padding:16px 2px 8px}
+  .certs .cert-actions {grid-column:auto;grid-row:auto;justify-content:flex-start}
 }
 .credential {
   padding: 24px;
@@ -1204,9 +1177,11 @@ svg.lucide {
   flex: none;
   width: min(78vw, 310px);
   scroll-snap-align: start;
+  border-top: var(--line);
+  padding: 20px 14px 10px 0;
 }
 .highlights article > span {
-  font: 650 60px/1 var(--font-display);
+  font: 650 42px/1 var(--font-display);
   opacity: 0.8;
   letter-spacing: -0.07em;
   display: block;
@@ -1253,7 +1228,6 @@ svg.lucide {
   color: white;
 }
 @media (max-width: 950px) {
-  .certs,
   .skill-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1276,7 +1250,6 @@ svg.lucide {
   }
   .pairs,
   .about-side,
-  .certs,
   .timeline {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -1438,11 +1411,6 @@ svg.lucide {
   line-height: 1.65;
   margin: 14px 0 22px;
   font-size: 15px;
-}
-@media (min-width:951px) {
-  .certs:has(> :nth-child(5):last-child) {grid-template-columns:repeat(6,minmax(0,1fr))}
-  .certs:has(> :nth-child(5):last-child) > article {grid-column:span 2}
-  .certs:has(> :nth-child(5):last-child) > article:nth-last-child(-n+2) {grid-column:span 3}
 }
 @media(max-width:740px) {
   .recognition-grid {grid-template-columns:minmax(0,1fr)}

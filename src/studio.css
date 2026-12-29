@@ -31,8 +31,34 @@ main .frost:hover {border-color:color-mix(in srgb,var(--accent) 46%,transparent)
 main .work {cursor:pointer}
 main .sky { background:radial-gradient(ellipse at 76% 42%,color-mix(in srgb,var(--wash) 32%,transparent),transparent 46%),radial-gradient(ellipse at 2% 0%,var(--pool),transparent 44%),var(--base) }
 .mast.solid {background:color-mix(in srgb,var(--base) 82%,transparent)}
-main .scene:nth-child(n),main #contact {background:radial-gradient(ellipse at 90% 60%,color-mix(in srgb,var(--pool) 56%,transparent),transparent 65%)}
-main .scene:nth-child(even) {background-position:top; background-image:radial-gradient(ellipse at 6% 40%,color-mix(in srgb,var(--pool) 55%,transparent),transparent 70%)}
+main .scene, main #contact {
+  background: radial-gradient(ellipse 67% 50% at var(--pool-side, 90%) 50%, color-mix(in srgb,var(--pool) 55%,transparent), transparent);
+}
+main .scene:nth-child(even) { --pool-side: 6% }
+.ambient-light {
+  position:fixed;
+  z-index: 30;
+  top:0;
+  left:0;
+  width: min(76vw, 720px);
+  aspect-ratio: 1;
+  margin: max(-38vw, -360px);
+  pointer-events:none;
+  background:radial-gradient(closest-side, var(--flare), transparent);
+  opacity:0;
+  transition:opacity .38s ease;
+}
+.ambient-light[data-lit] {opacity:.62}
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes scene-in {
+    from {opacity:.25; translate:0 20px}
+    to {opacity:1; translate:0 0}
+  }
+  .scene-enter { animation:scene-in .72s var(--ease-cine) backwards }
+  .scene-enter.section-title { animation-duration:.52s }
+  .section-title + .scene-enter {animation-delay:.06s}
+  .scene-enter:focus-within {animation:none}
+}
 main .hero-grid .orbit { perspective:1000px }
 main .hero-grid .portrait { transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(18px);transition:transform .65s ease-out; animation:floatPortrait 7s ease-in-out infinite }
 @keyframes floatPortrait {50% {translate:0 -1.6%}}
@@ -220,7 +246,7 @@ main .hero {padding-bottom:20px}
 
 html {scroll-padding-block:92px 78px}
 main .switches [aria-pressed=true] {background:var(--pool);border-color:var(--accent);color:var(--paper)}
-[data-skin=white] :is(.calendar strong,.paper>p) {color:#fff}
+[data-skin=white] .paper>p {color:#fff}
 [data-skin=white] #story .glass {background:var(--panel)}
 [data-skin=white] #contact .text-mist {color:var(--muted)}
 main .git-top small {overflow-wrap:anywhere}

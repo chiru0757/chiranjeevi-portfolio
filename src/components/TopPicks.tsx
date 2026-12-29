@@ -33,7 +33,7 @@ export default function TopPicks() {
       />
       <div className="wrap rail highlights" ref={rail}>
         {topPicks.map((pick, i) => (
-          <article key={pick.title} className="frost">
+          <article key={pick.title}>
             <span style={{ color: pick.palette.accent }}>{String(i + 1).padStart(2, '0')}</span>
             <div className="eyebrow">{pick.label}</div>
             <h3>{pick.title}</h3>

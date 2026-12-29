@@ -16,9 +16,9 @@ export default function Originals({ onOpen }: { onOpen: (p: Project) => void }) 
           </a>
         }
       />
-      <div className="gutter pairs">
+      <div className="gutter showcase">
         {projects.map((p) => (
-          <Tilt max={3} key={p.id} className="rounded-3xl">
+          <Tilt max={1.4} glare={false} key={p.id} className="rounded-3xl">
             <ProjectCard project={p} onOpen={onOpen} />
           </Tilt>
         ))}
