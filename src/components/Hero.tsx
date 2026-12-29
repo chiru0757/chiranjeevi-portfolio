@@ -135,11 +135,8 @@ export default function Hero({ onPlay, onResume }: { onPlay: () => void; onResum
               {profile.fullName}
               <span>.</span>
             </h1>
-            <h2>Aspiring Full-Stack Developer</h2>
-            <p>
-              I'm a final-year BCA student in Bengaluru. I build web apps to track attendance and connect blood
-              donors.
-            </p>
+            <h2>{profile.role}</h2>
+            <p><em>{profile.headline}</em></p>
             <div className="actions">
               <button className="pill primary" onClick={() => scrollTo('#originals')}>
                 View projects <ArrowDown />

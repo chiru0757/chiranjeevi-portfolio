@@ -350,6 +350,7 @@ svg.lucide {
   width: fit-content;
 }
 .hero-copy p {
+  text-wrap: balance;
   max-width: 490px;
   color: var(--muted);
   line-height: 1.72;
@@ -599,7 +600,7 @@ svg.lucide {
     margin: 13px 0 6px;
   }
   .hero h2 {
-    font-size: min(5.6vw, 28px);
+    font-size: min(5.32vw, 28px);
     margin-inline: auto;
   }
   .hero-copy p {

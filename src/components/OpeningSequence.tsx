@@ -89,7 +89,7 @@ export default function OpeningSequence({onDone}: {onDone: () => void}) {
         <Orbit/>
         <div className="credits">
           <h1>{profile.fullName}<span>.</span></h1>
-          <p>Aspiring Full-Stack Developer</p>
+          <p>{profile.role}</p>
         </div>
       </div>}
       <button className="skip frost" onClick={onDone}>Skip intro <ChevronsRight/></button>

@@ -15,7 +15,8 @@ export const profile = {
   seriesTag: 'PORTFOLIO',
   originalLabel: 'A CHIRANJEEVI ORIGINAL',
 
-  role: 'BCA Student | Aspiring Full-Stack Developer',
+  role: 'Aspiring Technology Professional',
+  headline: 'Exploring AI, Data & Software Development.',
 
   tagline: [
     'Full-Stack Development',
@@ -533,7 +534,8 @@ export const introSlides: IntroSlide[] = [
     lines: [
       'BCA Final-Year Student',
       'RNS First Grade College, Bengaluru',
-      'Technology enthusiast and aspiring developer',
+      profile.role,
+      profile.headline,
     ],
     chips: ['BCA', 'Developer', 'Tech Enthusiast'],
   },
