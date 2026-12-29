@@ -2,13 +2,21 @@ import {useRef, useState} from 'react';
 import {ArrowLeft, ArrowRight, Expand} from 'lucide-react';
 import type {Certification} from '../data/portfolio';
 
-export default function Gallery({list,open}:{list:Certification[];open:(i:number)=>void}){
+export default function Gallery({
+  list,
+  open,
+  label = 'Certificate carousel',
+}: {
+  list: Certification[];
+  open: (i:number) => void;
+  label?: string;
+}) {
   const [index,set]=useState(0);
   const start=useRef<number|null>(null);
   const swipe=useRef(false);
   const n=list.length;
   const step=(by:number)=>set(i=>(i+by+n)%n);
-  return <div className="gallery" role="region" aria-label="Certificate carousel" onKeyDown={e=>{
+  return <div className="gallery" role="region" aria-label={label} onKeyDown={e=>{
     if(e.key==='ArrowRight')step(1);
     if(e.key==='ArrowLeft')step(-1);
   }}>

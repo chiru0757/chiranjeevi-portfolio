@@ -194,6 +194,11 @@ export default function Achievements() {
         )}
         <section id="activities" aria-labelledby="recognition-title">
           <h3 id="recognition-title" className="subhead">Leadership &amp; achievements</h3>
+          <Gallery
+            label="Achievement carousel"
+            list={recognitions}
+            open={(index) => setSelected({ items: recognitions, index })}
+          />
           <div className="recognition-grid">
             {recognitions.map((item, index) => (
               <article key={item.name} className="frost credential">
