@@ -18,7 +18,7 @@
   --pool:#dce9ff; --glass:#ffffffbd; --flare:#89b2ff37; --line:1px solid #2441792e; --blue:#2e519b; --muted:#41526c;
 }
 html,body { background:var(--base);color:var(--paper) }
-main { padding-bottom:80px }
+main #contact { padding-bottom:calc(80px + env(safe-area-inset-bottom, 0px)) }
 main .frost,.briefing .frost,.overlay .frost,.mast .frost,.desk {
   background: radial-gradient(230px circle at var(--shine-x,-400px) var(--shine-y,-400px),var(--flare),transparent),
     linear-gradient(125deg,#ffffff0f,transparent 48%,var(--flare)),var(--glass);

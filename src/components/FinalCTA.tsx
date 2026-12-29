@@ -42,9 +42,7 @@ export default function FinalCTA({ onReplay }: { onReplay: () => void }) {
         <SocialLinks />
         <button className="pill frost mt-6" onClick={()=>window.dispatchEvent(new Event('chiru-card'))}><ContactRound/>Save my contact</button>
         <footer>
-          <span>
-            © {new Date().getFullYear()} {profile.fullName}
-          </span>
+          <span className="text-balance">© 2026 K. Chiranjeevi. Content and original additions only.</span>
           <button onClick={onReplay}>
             <RotateCcw /> Replay opening
           </button>
