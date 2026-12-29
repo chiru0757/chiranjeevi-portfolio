@@ -142,7 +142,7 @@ export default function Hero({ onPlay, onResume }: { onPlay: () => void; onResum
                 View projects <ArrowDown />
               </button>
               <button className="pill frost" onClick={onResume}>
-                Résumé <FileText />
+                Resume <FileText />
               </button>
             </div>
             <div className="links">

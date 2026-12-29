@@ -51,7 +51,7 @@ export function Brief({resume,exit}:{resume:()=>void;exit:()=>void}) {
       <button className="frost" onClick={()=>scrollTo('#originals')}><b>Interactive demos</b>{projects.map(x=>x.title).join(' · ')}</button>
     </div>
     <div className="brief-options">
-      <button className="pill primary" onClick={resume}><FileText/>View résumé</button>
+      <button className="pill primary" onClick={resume}><FileText/>View Resume</button>
       <a className="pill frost" href={'mailto:'+profile.email}><Mail/>Email</a>
       <a className="pill frost" href={profile.links.github} target="_blank" rel="noreferrer"><Github/>GitHub</a>
       <button className="pill frost" onClick={exit}>Full experience <ArrowUpRight/></button>
@@ -125,7 +125,7 @@ export default function Desk({order,mode,switchMode,onResume}:{
               <button onClick={()=>setPanel('Ask Chiru')}><Sparkles/>Ask Chiru</button>
               <button onClick={()=>finish(()=>switchMode(mode==='recruiter'?'chiranjeevi':'recruiter'))}><BriefcaseBusiness/>{mode==='recruiter'?'Full portfolio':'Recruiter mode'}</button>
               <button onClick={()=>setPanel('Contact card')}><ContactRound/>Contact card</button>
-              <button onClick={()=>finish(onResume)}><FileText/>Résumé</button>
+              <button onClick={()=>finish(onResume)}><FileText/>Resume</button>
               <button onClick={()=>go('github')}><Github/>GitHub activity</button>
               <button onClick={()=>go('moments')}><AwardIcon/>Certificates</button>
             </div>

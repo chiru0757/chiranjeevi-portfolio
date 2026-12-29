@@ -8,7 +8,7 @@ import { EASE, Magnetic, SectionHeading } from './fx';
 export default function ResumeSection({ onView }: { onView: () => void }) {
   return (
     <>
-      <SectionHeading kicker="Experience & education" title="Résumé" />
+      <SectionHeading kicker="Experience & education" title="Resume" />
       <div className="gutter grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-14">
         <motion.div
           initial={{ opacity: 0, y: 60, rotateX: 10 }}
@@ -25,7 +25,7 @@ export default function ResumeSection({ onView }: { onView: () => void }) {
         <div className="lg:sticky lg:top-28 lg:self-start">
           <p className="font-serif text-3xl italic leading-tight text-bone">My background at a glance.</p>
           <p className="mt-3 text-sm leading-relaxed text-mist">
-            Explore my internships, projects, skills and education in a one-page résumé. Open the PDF to follow the links.
+            Explore my internships, projects, skills and education in a one-page resume. Open the PDF to follow the links.
           </p>
           <div className="mt-6 flex flex-col gap-3">
             <Magnetic className="w-full">
@@ -73,7 +73,7 @@ function ResumeImage() {
       src={profile.resumePreview}
       width={1662}
       height={2350}
-      alt="K. Chiranjeevi’s one-page résumé. Open the PDF for selectable text and links."
+      alt="K. Chiranjeevi’s one-page resume. Open the PDF for selectable text and links."
       className="block w-full"
       loading="lazy"
     />

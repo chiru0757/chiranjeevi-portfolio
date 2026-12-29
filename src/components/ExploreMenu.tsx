@@ -27,7 +27,7 @@ const sections = [
   { id: 'originals', name: 'Projects', Icon: FolderCode, tint: '#ffca76' },
   { id: 'skills', name: 'Skills', Icon: CodeXml, tint: '#ff887a' },
   { id: 'moments', name: 'Certificates', Icon: Award, tint: '#ff8fc5' },
-  { id: 'story', name: 'Résumé', Icon: FileText, tint: '#bf96ff' },
+  { id: 'story', name: 'Resume', Icon: FileText, tint: '#bf96ff' },
   { id: 'contact', name: 'Contact', Icon: Mail, tint: '#96a2ff' },
 ] as const;
 
@@ -164,7 +164,7 @@ export default function ExploreMenu({ order, profileId, onGo, onClose, onSwitch,
   const work = jump('originals', 'Projects', FolderCode, '#ffca76');
   const related: Record<typeof current.id, Action[]> = {
     about: [journey, highlights],
-    education: [journey, jump('story','Résumé',FileText,'#bf96ff')],
+    education: [journey, jump('story','Resume',FileText,'#bf96ff')],
     experience: [work, jump('skills','Skills',CodeXml,'#ff887a')],
     originals: projects.map(p => {
       const attendance = p.id === 'attendance-management';

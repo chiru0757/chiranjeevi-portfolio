@@ -5,7 +5,7 @@ import Overlay from './Overlay';
 
 export default function ResumeModal({ onClose }: { onClose: () => void }) {
   return (
-    <Overlay title="Résumé" onClose={onClose}>
+    <Overlay title="Resume" onClose={onClose}>
       <div className="resume-tools">
         <a className="pill frost" href={profile.resumePdf} target="_blank" rel="noreferrer">
           Open PDF <ArrowUpRight />
