@@ -6,7 +6,7 @@ import { profile, education, certifications, experience, projects, skillCategori
 const topics = [
   ['about','who name about yourself summary bio background hello hi introduction introduce',profile.intro],
   ['education','degree studying study college school bca marks cgpa gpa score university graduate graduation education',
-    'I’m a final-year BCA student at '+education[0].school+' in Bengaluru, with a CGPA of 7.92. I expect to graduate in 2027.'],
+    'I’m a BCA student at '+education[0].school+' in Bengaluru, with a CGPA of 7.92. I expect to graduate in 2027.'],
   ['education','puc preuniversity','I completed my PUC at '+education[1].school+' with '+education[1].score+'.'],
   ['skills','tech stack code skills technologies sql c++ html css cloudflare supabase aws programming tools languages frameworks react typescript javascript python databases know',
     'I work with Python, JavaScript, TypeScript and React. My toolkit also includes '+skillCategories[0].skills.filter(s=>!['React','Python','TypeScript','JavaScript'].includes(s.name)).map(s=>s.name).join(', ')+'. I’ve used IndexedDB and Cloudflare D1 for storage.'],

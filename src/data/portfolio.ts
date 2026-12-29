@@ -25,7 +25,7 @@ export const profile = {
   ],
 
   intro:
-    'Final-year BCA student with internship experience in IT and full-stack development. Skilled in Python, JavaScript and React, with proven leadership in campus recruitment and technical event coordination. A proactive problem-solver with strong communication skills and a commitment to continuous learning.',
+    'BCA student with internship experience in IT and full-stack development. Skilled in Python, JavaScript and React, with proven leadership in campus recruitment and technical event coordination. A proactive problem-solver with strong communication skills and a commitment to continuous learning.',
 
   location: 'Bengaluru, Karnataka',
 
@@ -532,7 +532,7 @@ export const introSlides: IntroSlide[] = [
     kicker: 'Introduction',
     title: 'K. Chiranjeevi',
     lines: [
-      'BCA Final-Year Student',
+      'BCA Student',
       'RNS First Grade College, Bengaluru',
       profile.role,
       profile.headline,
