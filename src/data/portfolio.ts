@@ -241,7 +241,7 @@ export const certifications: Certification[] = [
   { issuer: 'Infosys Springboard', name: 'AI-first Software Engineering', link: '/chiranjeevi-portfolio/assets/infosys-ai-software-engineering.pdf' },
   { issuer: 'Infosys Springboard', name: 'Prompt Engineering', link: '/chiranjeevi-portfolio/assets/infosys-prompt-engineering.pdf' },
   { issuer: 'Infosys Springboard', name: 'Generative Models for Developers', link: '/chiranjeevi-portfolio/assets/infosys-generative-models.pdf' },
-  { issuer: 'ATOM', name: 'Cloud Computing · 30-hour course', summary: 'Completed 30 hours of cloud computing training with ATOM at RNS First Grade College in April 2026.' },
+  { issuer: 'ATOM', name: 'Cloud Computing · 30-hour course', link: '/chiranjeevi-portfolio/assets/atom-cloud-computing-completion-2026.pdf' },
 ];
 
 export const recognitions: (Certification & { distinction: string; detail: string })[] = [
