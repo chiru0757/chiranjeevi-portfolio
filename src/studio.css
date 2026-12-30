@@ -109,7 +109,7 @@ main .hero-grid .portrait { transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0
 .desk-panel h3 {margin:24px 0 12px;font-weight:620}
 .desk-tiles,.skin-list,.register,.repo-row,.brief-cards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .desk-tiles {margin-top:23px}
-.desk-tiles button,.skin-list button,.register button,.repo-row a,.donors>div {
+.desk-tiles button,.skin-list button,.register button,.repo-row a,.case-list li {
   border-radius:16px;border:var(--line);background:var(--glass);padding:15px;display:flex;align-items:center;gap:10px;font-size:14px;
 }
 .desk-tiles button {flex-direction:column;padding:19px 5px;font-weight:570}
@@ -151,13 +151,18 @@ main .hero-grid .portrait { transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0
 .live-demo p {margin:0 0 12px;font-size:13px}
 .live-demo progress {accent-color:var(--blue);width:100%;height:10px;margin:10px 0 16px}
 .register button {font-weight:600;padding:12px;flex-wrap:wrap;gap:6px}
-.register button small,.donors span {margin-left:auto;color:var(--muted)}
+.register button small {margin-left:auto;color:var(--muted)}
 .register button[aria-pressed=true] {background:#4cc7a21c;border-color:#52ca9b70}
 .register button[aria-pressed=true] svg {color:#25bf8b}
 .register button[aria-pressed=false] svg {color:#ff8989}
-.demo-line select {flex:1;background:var(--panel);padding:11px;border-radius:12px;border:var(--line)}
-.donors {display:grid;gap:8px;margin-top:14px;max-height:200px;overflow:auto}
-.donors b {color:var(--blue);min-width:38px}
+.case-list {display:grid;gap:8px}
+.case-list li {justify-content:space-between;padding:8px 12px;flex-wrap:wrap}
+.case-list small {display:block;color:var(--muted);margin-top:2px}
+.case-list button {color:var(--accent);background:var(--pool);border:var(--line);border-radius:22px;min-height:44px;padding-inline:14px;font-weight:600;font-size:13px}
+.case-list button:hover {border-color:var(--accent)}
+.case-list svg {color:#35bf9b;margin-right:14px}
+.live-demo .demo-line strong {font-size:16px}
+.project-detail .work-copy {overflow-wrap:anywhere}
 .project-detail .pill {margin-right:8px}
 .git-board {margin-top:28px;padding:clamp(15px,3vw,34px);min-height:390px}
 .git-top {margin-bottom:20px;flex-wrap:wrap}
@@ -219,7 +224,8 @@ main .hero-grid .portrait { transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0
   .desk button {font-size:12px;padding-inline:12px}
   .register button {font-size:13px;padding:9px}
   .register button small {width:100%;text-align:left}
-  .demo-line select {font-size:13px;min-width:100px}
+  .case-list li {padding:8px;gap:6px}
+  .case-list button {padding-inline:10px}
 
   .skin-list button {font-size:11px}
 }

@@ -6,7 +6,7 @@ type Repo = { name:string; language:string|null; private:boolean };
 type Event = {type:string;repo:{name:string};created_at:string};
 type Update = {repos:Repo[]; events:Event[]};
 const root='https://api.github.com/users/chiru0757/';
-const local=['chiranjeevi-portfolio','discipline','IntelliFinance-'];
+const local=['chiranjeevi-portfolio','discipline-management','IntelliFinance-'];
 const activity:Record<string,string>={PushEvent:'Pushed to',CreateEvent:'Created in',PullRequestEvent:'Pull request in',IssuesEvent:'Issue in',ReleaseEvent:'Release in'};
 const valid=(name:string)=>/^[a-z0-9_.-]+$/i.test(name);
 

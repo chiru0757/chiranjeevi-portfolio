@@ -39,44 +39,40 @@ function Register() {
   );
 }
 
-function Pulse() {
+function CaseShield() {
   return (
-    <>
+    <g className="art-subject">
       <defs>
-        <radialGradient id="ruby" cx=".34" cy=".32" r=".75">
-          <stop stopColor="#ff9395"/><stop offset=".37" stopColor="#ff385e"/>
-          <stop offset=".78" stopColor="#980431"/><stop offset="1" stopColor="#ff547a"/>
-        </radialGradient>
-        <linearGradient id="rim" x2=".2" y2="1">
-          <stop stopColor="#fff9e9"/><stop offset=".5" stopColor="#ff617a"/><stop offset="1" stopColor="#ffd1b4"/>
+        <linearGradient id="case-glass" x2=".78" y2="1">
+          <stop stopColor="#91ffe0"/><stop offset=".45" stopColor="#13b597"/><stop offset="1" stopColor="#075464"/>
         </linearGradient>
-        <linearGradient id="signal">
-          <stop stopColor="#ff4074" stopOpacity="0"/><stop offset=".38" stopColor="#fff"/>
-          <stop offset=".62" stopColor="#fff"/><stop offset="1" stopColor="#ff4074" stopOpacity="0"/>
+        <linearGradient id="case-rim" x2=".55" y2="1">
+          <stop stopColor="white"/><stop offset=".48" stopColor="#56fbd1"/><stop offset=".73" stopColor="#128f92"/><stop offset="1" stopColor="#cefffb"/>
         </linearGradient>
+        <path id="case-shield" d="M320 42Q370 78 425 84V155Q425 248 320 305Q215 248 215 155V84Q270 78 320 42Z"/>
       </defs>
-      {[0,1,2,3].map(i=><ellipse key={i} cx="320" cy="301" rx={83+i*i*17} ry={10+i*i*3}
-        fill="none" stroke="#ff7591" strokeOpacity={.55-i*.11}/>)}
-      <ellipse cx="320" cy="300" rx="80" ry="5" fill="#ff567e" filter="url(#haze-red)"/>
-      <g className="art-subject">
-        <path d="M320 43 C303 84 231 145 231 193 A89 89 0 0 0 409 193 C409 145 337 84 320 43Z"
-          fill="url(#ruby)" stroke="url(#rim)" strokeWidth="2"/>
-        <path d="M317 68Q301 108 250 172Q251 142 317 68" fill="#ffeddf" opacity=".8"/>
-        <path d="M249 222Q299 304 390 229Q327 319 249 222" fill="#ff94b4" opacity=".62"/>
-        <path d="M348 101Q390 164 392 191" stroke="#ffbfbb" fill="none" strokeWidth="4" opacity=".55"/>
-      </g>
-      <g fill="none" stroke="url(#signal)" strokeWidth="4" strokeLinejoin="round">
-        <path id="heartbeat" d="M24 191H123L137 178L152 202L165 191H268L285 172L303 215L327 133L347 229L365 191H465L483 177L502 199L513 191H616"/>
-        <use href="#heartbeat" strokeWidth="9" filter="url(#haze-red)"/>
-        <use href="#heartbeat" className="signal-trace" stroke="white" strokeDasharray="55 825"/>
-      </g>
-    </>
+      <ellipse cx="320" cy="316" rx="77" ry="5" fill="#4bffd3" filter="url(#haze-mint)" opacity=".5"/>
+      <use href="#case-shield" y="8" fill="#064a56" stroke="#46ceb6" strokeWidth="2"/>
+      <use href="#case-shield" fill="url(#case-glass)" stroke="url(#case-rim)" strokeWidth="5"/>
+      <use href="#case-shield" transform="translate(45 24) scale(.86)" fill="#033143" fillOpacity=".8" stroke="#a3ffed" strokeWidth="2"/>
+      <path d="M320 63Q366 94 410 97V158Q410 233 320 284Z" fill="#9affed" opacity=".13"/>
+      <path d="m273 170 32 31 63-71" stroke="#3dffca" strokeWidth="24" fill="none" filter="url(#haze-mint)"/>
+      <path d="m273 170 32 31 63-71" stroke="#eafffa" strokeWidth="16" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+      {[[116,112,-8],[387,202,8]].map(([x,y,angle],i)=>(
+        <g key={x} transform={`translate(${x} ${y}) rotate(${angle} 68 28)`}>
+          <rect width="138" height="57" rx="15" fill="#082c3e" fillOpacity=".94" stroke="url(#case-rim)" strokeWidth="1.5"/>
+          <circle cx="28" cy="28" r="14" fill={i?'#60f0c6':'#ffd68e'}/>
+          <path d={i?'M21 28l5 5 9-10':'M28 20v8l6 4'} stroke="#05343c" strokeWidth="3" fill="none" strokeLinecap="round"/>
+          <path d="M54 22h64M54 35h39" stroke="#cdfff6" strokeWidth="5" strokeLinecap="round" opacity=".84"/>
+        </g>
+      ))}
+    </g>
   );
 }
 
 export default function ProjectArt({attendance}:{attendance:boolean}) {
-  const tone = attendance ? 'blue' : 'red';
-  const accent = attendance ? '#8cefff' : '#ff8499';
+  const tone = attendance ? 'blue' : 'mint';
+  const accent = attendance ? '#8cefff' : '#88ffdd';
   return (
     <svg className={`project-art ${tone}`} viewBox="0 0 640 360" aria-hidden="true" focusable="false">
       <defs>
@@ -100,7 +96,7 @@ export default function ProjectArt({attendance}:{attendance:boolean}) {
           <path d="M0 -13Q1 -1 12 0Q1 1 0 13Q-1 1 -12 0Q-1 -1 0 -13" fill="white"/>
         </g>
       )}
-      {attendance ? <Register/> : <Pulse/>}
+      {attendance ? <Register/> : <CaseShield/>}
     </svg>
   );
 }

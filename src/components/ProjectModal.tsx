@@ -1,4 +1,4 @@
-import { ArrowRight, Check, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, X } from 'lucide-react';
 import { projects, type Project } from '../data/portfolio';
 
 import Demo from './Demos';
@@ -45,6 +45,11 @@ export default function ProjectModal({
               {m.value} {m.label}
             </p>
           ))}
+          {project.portal && (
+            <a className="pill frost" href={project.portal} rel="noreferrer" target="_blank">
+              Staff portal <ArrowUpRight aria-hidden="true" />
+            </a>
+          )}
           {project.github && (
             <a className="pill frost" href={project.github} rel="noreferrer" target="_blank">
               GitHub

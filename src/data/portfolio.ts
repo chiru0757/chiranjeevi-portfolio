@@ -115,6 +115,7 @@ export type Project = {
   metrics: Metric[];
   /** Omit when the repository isn't public — the GitHub button is hidden instead of linking to a 404. */
   github?: string;
+  portal?: string;
   palette: Palette;
   motif: 'shield' | 'flow' | 'tenants';
 };
@@ -146,27 +147,25 @@ export const projects: Project[] = [
     motif: 'shield',
   },
   {
-    id: 'blood-donor-website',
-    title: 'Blood Donor Website',
+    id: 'discipline-management',
+    title: 'Discipline Management System',
     genre: 'Web Development',
-    logline:
-      'A website that brings blood donation information and donor contacts together.',
-    stack: [],
+    logline: 'A staff portal for RNS First Grade College where faculty report incidents and administrators track each case through resolution.',
+    stack: ['JavaScript', 'Supabase', 'Cloudflare Pages'],
+    github: 'https://github.com/chiru0757/discipline-management',
+    portal: 'https://rnsfgc-discipline.pages.dev/',
     build: [
-      'I built the website to help visitors learn about donation and find donor information in one place.',
+      'I built separate views for faculty and administrators. Faculty can file a report and follow its progress. Administrators can review the case history, record a decision and export filtered reports.',
     ],
-    features: [
-      'Blood donation information',
-      'Donor connectivity',
-    ],
+    features: ['Incident reporting', 'Role-based access', 'Case history', 'CSV and PDF exports'],
     metrics: [],
     palette: {
-      from: '#280b12',
-      via: '#751d32',
-      to: '#080609',
-      accent: '#ff5b78',
+      from: '#052b31',
+      via: '#0c7065',
+      to: '#051723',
+      accent: '#66eddb',
     },
-    motif: 'flow',
+    motif: 'shield',
   },
 ];
 
@@ -330,16 +329,16 @@ export const skillEvidence: Record<string, string[]> = {
   'C++': ['Programming practice'],
   HTML: ['Web development'],
   'Full-Stack Development': ['Pentagon Space internship'],
-  'Web Development': ['Blood Donor Website'],
+  'Web Development': ['Discipline Management System'],
   'Artificial Intelligence': ['Infosys Springboard courses'],
   Python: ['Programming and data analysis'],
-  JavaScript: ['Attendance Management System'],
-  TypeScript: ['Portfolio and discipline management'],
-  React: ['Portfolio and discipline management'],
+  JavaScript: ['Attendance Management System', 'Discipline Management System'],
+  TypeScript: ['Portfolio and the original React discipline app'],
+  React: ['Portfolio and the original React discipline app'],
   CSS: ['Portfolio styling'],
   'Cloudflare Workers': ['IntelliFinance'],
   'Cloudflare D1': ['IntelliFinance'],
-  Supabase: ['Database tools'],
+  Supabase: ['Discipline Management System'],
   SQL: ['Database coursework and practice'],
   AWS: ['Currently learning'],
 };
@@ -409,11 +408,11 @@ export const seasons: Season[] = [
       },
       {
         code: 'S02 E02',
-        title: 'Blood Donor Website',
-        description: 'A web development project focused on blood donation information and donor connectivity.',
-        tags: ['Web Development', 'Website'],
-        runtime: 'Academic Project',
-        palette: crimson,
+        title: 'Discipline Management System',
+        description: 'I built a portal to help faculty report incidents and administrators review cases across BCA, BBA and BCom.',
+        tags: ['JavaScript', 'Supabase'],
+        runtime: 'College Project',
+        palette: jade,
       },
     ],
   },
@@ -510,9 +509,9 @@ export const topPicks: TopPick[] = [
   },
   {
     label: 'Web project',
-    title: 'Blood Donor Website',
-    detail: 'Blood donation and donor connectivity',
-    palette: crimson,
+    title: 'Discipline Management System',
+    detail: 'Incident reporting and case review',
+    palette: jade,
   },
   {
     label: 'Leadership',
@@ -582,7 +581,7 @@ export const introSlides: IntroSlide[] = [
     title: 'Ideas Into Projects',
     lines: [
       'Attendance Management System',
-      'Blood Donor Website',
+      'Discipline Management System',
       'Learning through practical development',
     ],
     chips: ['Software Development', 'Web Development'],

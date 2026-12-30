@@ -849,7 +849,7 @@ svg.lucide {
 .showcase > :nth-child(even) .work {grid-template-columns:minmax(0,1fr) minmax(0,1.27fr)}
 .showcase > :nth-child(even) .project-art {order:2}
 .work .work-copy {display:block;padding:0}
-.work-copy strong {
+.work-copy > strong {
   display:block;
   font: 710 clamp(28px, 3vw, 46px)/1.12 var(--font-display);
   letter-spacing:-.044em;
@@ -867,8 +867,8 @@ svg.lucide {
 .project-art.blue {
   background:radial-gradient(ellipse at 42% 36%,#427cff,#183894 38%,#0a1947 73%,#060e27);
 }
-.project-art.red {
-  background:radial-gradient(ellipse at 50% 42%,#e24364,#741737 36%,#3a0e27 62%,#1a091b);
+.project-art.mint {
+  background:radial-gradient(ellipse at 50% 42%,#17b99e,#08565a 36%,#062f40 62%,#051624);
 }
 .work .try-demo {
   width:fit-content;
@@ -882,13 +882,11 @@ svg.lucide {
   .art-subject, .try-demo svg {transition:transform .6s var(--ease-cine);transform-origin:center}
   .work:is(:hover,:focus-visible) .art-subject {transform:translateY(-6px) scale(1.04)}
   .work:is(:hover,:focus-visible) .try-demo svg {transform:translateX(4px)}
-  .work:is(:hover,:focus-visible) .signal-trace {animation:trace-pulse 1.6s ease-in-out infinite}
-  @keyframes trace-pulse {to {stroke-dashoffset:-880}}
 }
 @media (max-width: 760px) {
   .showcase .work, .showcase > :nth-child(even) .work {grid-template-columns:1fr;gap:20px}
   .showcase > :nth-child(even) .project-art {order:0}
-  .work-copy strong {margin:10px 0}
+  .work-copy > strong {margin:10px 0}
   .work-summary {font-size:15px}
 }
 .skill:hover,

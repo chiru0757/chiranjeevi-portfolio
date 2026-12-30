@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import {
   ArrowUpRight, Award, BriefcaseBusiness, CodeXml, Download, Eye, FileText, FolderCode,
-  CalendarCheck2, Droplet, Github, House, Linkedin, Route, Trophy,
+  CalendarCheck2, ShieldCheck, Github, House, Linkedin, Route, Trophy,
   GraduationCap, List, Mail, Maximize2, Minimize2, Moon, Sparkles, Sun, UserRound, X,
 } from 'lucide-react';
 import { profile, projects, viewerProfiles, type ProfileId, type Project, type SectionId } from '../data/portfolio';
@@ -169,9 +169,9 @@ export default function ExploreMenu({ order, profileId, onGo, onClose, onSwitch,
     originals: projects.map(p => {
       const attendance = p.id === 'attendance-management';
       return {
-        label: attendance ? 'Attendance' : p.title.replace(/ Website$/, ''),
-        Icon: attendance ? CalendarCheck2 : Droplet,
-        color: attendance ? '#74d9ff' : '#ff839f',
+        label: attendance ? 'Attendance' : 'Discipline',
+        Icon: attendance ? CalendarCheck2 : ShieldCheck,
+        color: attendance ? '#74d9ff' : '#66eddb',
         run: () => finish(() => onProject(p)),
       };
     }),
